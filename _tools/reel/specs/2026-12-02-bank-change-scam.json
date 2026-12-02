@@ -1,0 +1,5 @@
+{"scenes": [{"hook": true, "kicker": "Small business owners", "title": "\"We changed\nbanks.\"\nStop.", "body": "Read this before you pay.", "seconds": 2.5},
+{"kicker": "The scam", "title": "A perfect email\nfrom your supplier.", "body": "AI writes it in their exact tone.", "seconds": 2.5},
+{"kicker": "The ask", "title": "\"Pay this invoice\nto our new account.\"", "body": "Often marked urgent.", "seconds": 2.5},
+{"kicker": "The fix", "title": "Call them.\nA number you\nalready have.", "body": "Never the one in the email.", "gold": true, "seconds": 2.6}],
+"end": {"title": "oronorte.com", "body": "Founding price for the first 100 paying members, locked while you stay subscribed."}}
