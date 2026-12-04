@@ -24,7 +24,7 @@
   const path = $('#v-lstar'), len = path.getTotalLength(), cnt = { v: 0 };
   gsap.set(path, { strokeDasharray: len, strokeDashoffset: len });
   gsap.set('#v-loader .word span', { yPercent: 110 });
-  const intro = gsap.timeline({ defaults: { ease: 'expo.out' }, onComplete: () => loader.remove() })
+  const intro = gsap.timeline({ defaults: { ease: 'expo.out' }, onComplete: () => { loader.remove(); h1a.revert(); h1b.revert(); subL.revert(); } })
     .to(path, { strokeDashoffset: 0, duration: 1.3, ease: 'power2.inOut' })
     .to(cnt, { v: 100, duration: 1.3, ease: 'power2.inOut', onUpdate: () => { $('#v-loader .count').textContent = String(Math.round(cnt.v)).padStart(3, '0'); } }, 0)
     .to('#v-loader .word span', { yPercent: 0, stagger: .05, duration: .9 }, .3)

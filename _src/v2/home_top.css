@@ -13,7 +13,10 @@ body>section,body>div.strip,body>footer,body>.v-wrap{position:relative;z-index:2
 .v-wrap{padding:0 clamp(20px,5vw,72px)}
 .v-hero{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center;max-width:1440px;margin:0 auto;position:relative}
 .v-hero h1{margin:26px 0 0;font:800 clamp(52px,10.5vw,176px)/.9 Inter,sans-serif;letter-spacing:-.045em;max-width:12ch;text-align:left}
-.v-hero h1 .ln{display:block;overflow:hidden;padding-bottom:.06em}
+.v-hero h1 .ln{display:block;padding:0 .12em .24em 0;margin-bottom:-.24em}
+.v-metal div:not(:has(div)){padding:0 .06em .24em 0;margin:0 -.06em -.24em 0}
+/* SplitText masks: room for descenders (g, p, y) and italic overhang so nothing is clipped */
+.v-wrap div[style*="overflow: clip"]{padding:0 .08em .24em;margin:0 -.08em -.24em}
 .v-hero h1 .ln2{font-weight:300;font-style:italic;letter-spacing:-.04em}
 .v-metal,.v-metal div:not(:has(div)){background:var(--metal);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
 .v-sub{max-width:520px;margin:30px 0 0;font:400 clamp(17px,1.5vw,20px)/1.55 Inter;color:var(--soft)}
