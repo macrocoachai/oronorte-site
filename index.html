@@ -416,6 +416,33 @@ footer{border-top:1px solid var(--line);padding:56px 0 70px;color:var(--mute);fo
 .np-b{display:flex;flex-direction:column;justify-content:center}
 .np-next{text-align:center;margin:0 auto 26px;max-width:640px}.np-next p{color:var(--soft);margin:12px 0 0;font-size:16px;line-height:1.55}
 @media (max-width:900px){.nt-plan{grid-template-columns:1fr;gap:6px;padding:34px 24px}}
+
+/* Hero 3D + effects (2026-12-03) */
+@media (min-width:1000px){.hero .wrap{text-align:left;max-width:var(--max)}
+.hero .wrap>*{max-width:600px}.hero h1{margin-left:0;font-size:clamp(40px,5.6vw,80px)}
+.hero p.lead{margin-left:0}.hero .ctas{justify-content:flex-start}
+.hero .promise{justify-content:flex-start;margin-left:0}}
+@media (max-width:999px){.hero .wrap{padding-top:min(330px,40vh)}}
+.hero.has3d #sky{opacity:.45}
+#hero3d{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+.hero.has3d h1{text-shadow:0 4px 40px rgba(4,5,10,.85),0 0 60px rgba(233,194,90,.12)}
+.hero.has3d p.lead,.hero.has3d .eyebrow{text-shadow:0 2px 18px rgba(4,5,10,.95)}
+.metal{background-size:220% 100%;animation:shine 9s ease-in-out infinite}
+@keyframes shine{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+.btn.gold{position:relative;overflow:hidden;transition:transform .25s cubic-bezier(.2,.7,.2,1),box-shadow .3s}
+.btn.gold::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.55) 50%,transparent 65%);transform:translateX(-120%);transition:transform .7s ease}
+.btn.gold:hover::after{transform:translateX(120%)}
+.btn.gold:hover{box-shadow:0 16px 50px -10px rgba(233,194,90,.8),inset 0 1px 0 rgba(255,255,255,.6)}
+.fx-tilt{isolation:isolate;transform:perspective(1100px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .5s cubic-bezier(.2,.7,.2,1),border-color .3s;will-change:transform}
+.fx-tilt.fx-on{transition:transform .08s linear,border-color .3s}
+.fx-tilt::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(255,236,190,.10),transparent 45%);z-index:-1}
+.fx-tilt.fx-on::before{opacity:1}
+.nt-phone,.ag{position:relative}
+.nt-plan{isolation:isolate}
+.nt-plan::after{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1px;background:conic-gradient(from var(--ang,0deg),transparent 0 70%,#FFF3C4 80%,#E9C25A 85%,transparent 92%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:spinb 6s linear infinite;pointer-events:none;z-index:2}
+@property --ang{syntax:"<angle>";initial-value:0deg;inherits:false}
+@keyframes spinb{to{--ang:360deg}}
+@media (prefers-reduced-motion:reduce){.metal,.nt-plan::after{animation:none}.fx-tilt{transform:none}}
 /* Accessibility & touch pass (UI/UX Pro Max checklist), 2026-12-03 */
 :focus-visible{outline:2px solid #FFF3C4;outline-offset:3px}
 .lang button{min-height:44px;min-width:44px}
@@ -1562,7 +1589,7 @@ function renderV3() {
 }
 
 render();
-</script><script src="/engine3d.js"></script>
+</script><script src="/engine3d.js"></script><script src="/hero3d.js" defer></script><script src="/fx.js" defer></script>
 
 <script>
 /* NORTE demo chat: scripted example, pauses offscreen, static under reduced motion */
