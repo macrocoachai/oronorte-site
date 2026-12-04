@@ -55,18 +55,18 @@
   gsap.set(bubbles, { autoAlpha: 0, y: 24, scale: .96 });
   const splitH = chs.map(c => SplitText.create(c.querySelector('h2'), { type: 'lines', mask: 'lines' }));
   const st = gsap.timeline({ scrollTrigger: { trigger: '.story', start: 'top top', end: '+=260%', pin: true, scrub: 1, anticipatePin: 1 } });
-  st.from(splitH[0].lines, { yPercent: 100, stagger: .1, duration: .5 })
-    .to(bubbles[0], { autoAlpha: 1, y: 0, scale: 1, duration: .4 }, '<.2')
+  gsap.from(splitH[0].lines, { yPercent: 100, stagger: .1, duration: 1.1, ease: 'expo.out', scrollTrigger: { trigger: '.story', start: 'top 75%' } });
+  st.to(bubbles[0], { autoAlpha: 1, y: 0, scale: 1, duration: .4 }, .2)
     .to(S, { x: narrow ? 0 : 2.15, y: narrow ? -1.2 : .1, z: -1.5, scale: .75, spin: Math.PI * 1.6, tilt: -.2, halo: .55, duration: 1.4, ease: 'power1.inOut' }, 0)
-    .to(chs[0], { autoAlpha: 0, y: -40, duration: .4 }, 1.2)
-    .to(chs[1], { autoAlpha: 1, y: 0, duration: .4 }, 1.4)
-    .from(splitH[1].lines, { yPercent: 100, stagger: .1, duration: .5 }, 1.4)
+    .to(chs[0], { autoAlpha: 0, y: -40, duration: .3 }, 1.1)
+    .to(chs[1], { autoAlpha: 1, y: 0, duration: .4 }, 1.45)
+    .from(splitH[1].lines, { yPercent: 100, stagger: .1, duration: .5 }, 1.45)
     .to(bubbles[1], { autoAlpha: 1, y: 0, scale: 1, duration: .4 }, 1.6)
     .to(S, { exposure: 1.15, halo: .8, duration: .5 }, 1.6)
     .to(bubbles[2], { autoAlpha: 1, y: 0, scale: 1, duration: .4 }, 2.3)
-    .to(chs[1], { autoAlpha: 0, y: -40, duration: .4 }, 2.6)
-    .to(chs[2], { autoAlpha: 1, y: 0, duration: .4 }, 2.8)
-    .from(splitH[2].lines, { yPercent: 100, stagger: .1, duration: .5 }, 2.8)
+    .to(chs[1], { autoAlpha: 0, y: -40, duration: .3 }, 2.5)
+    .to(chs[2], { autoAlpha: 1, y: 0, duration: .4 }, 2.85)
+    .from(splitH[2].lines, { yPercent: 100, stagger: .1, duration: .5 }, 2.85)
     .to(bubbles[3], { autoAlpha: 1, y: 0, scale: 1, duration: .4 }, 3.0)
     .to(S, { exposure: 1.0, halo: .55, spin: Math.PI * 2.4, duration: 1.2 }, 2.8)
     .to({}, { duration: .5 });
