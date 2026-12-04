@@ -27,43 +27,50 @@ camera.position.set(0, 0, 9);
 const pmrem = new THREE.PMREMGenerator(renderer);
 scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
 
-// ---------- North Star geometry: 4 long points + 4 short, faceted with a bevel ring ----------
-function starGeometry({ L = 1.6, s = 0.34, depth = 0.42, bevel = 0.08 } = {}) {
-  const ring = [], ring2 = [];
-  for (let i = 0; i < 8; i++) {
-    const a = Math.PI / 2 + i * Math.PI / 4, r = i % 2 ? s : L;
-    ring.push(new THREE.Vector3(Math.cos(a) * r, Math.sin(a) * r, 0));
-    ring2.push(new THREE.Vector3(Math.cos(a) * r * (1 - bevel), Math.sin(a) * r * (1 - bevel), 0));
-  }
-  const F = new THREE.Vector3(0, 0, depth), B = new THREE.Vector3(0, 0, -depth);
-  const pos = [];
-  const tri = (a, b, c) => pos.push(a.x, a.y, a.z, b.x, b.y, b.z, c.x, c.y, c.z);
-  for (let i = 0; i < 8; i++) {
-    const j = (i + 1) % 8;
-    // front facets: apex to inner ring; thin bevel band from inner ring to outer ring
-    const fi = ring2[i].clone().setZ(bevel * .9), fj = ring2[j].clone().setZ(bevel * .9);
-    const bi = ring2[i].clone().setZ(-bevel * .9), bj = ring2[j].clone().setZ(-bevel * .9);
-    tri(F, fi, fj); tri(fi, ring[i], ring[j]); tri(fi, ring[j], fj);
-    tri(B, bj, bi); tri(bi, ring[j], ring[i]); tri(bi, bj, ring[j]);
+// ---------- Custom brand object: sculpted North Star jewel ----------
+// Concave 4-point outline (north/south arms longer), domed and ridged faces, rounded knife edge, smooth normals.
+function jewelGeometry({ size = 1.7, north = 1.22, p = 0.62, ridge = 0.62, dome = 0.2, edge = 0.07, segT = 320, segR = 48 } = {}) {
+  const pos = [], idx = [];
+  const R = th => { const c = Math.abs(Math.cos(th)), s = Math.abs(Math.sin(th)); return Math.pow(Math.pow(c, p) + Math.pow(s, p), -1 / p); };
+  const ridgeK = th => Math.pow(Math.abs(Math.cos(2 * th)), 3);
+  for (const side of [1, -1]) {
+    const base = pos.length / 3;
+    for (let i = 0; i <= segR; i++) {
+      const rho = i / segR;
+      for (let j = 0; j < segT; j++) {
+        const th = j / segT * Math.PI * 2, r = R(th) * rho * size;
+        const x = Math.cos(th) * r, y = Math.sin(th) * r * (Math.sin(th) > 0 ? north : north * .92);
+        const h = (dome + ridge * ridgeK(th)) * Math.pow(1 - rho, 1.15) + edge * Math.sqrt(Math.max(0, 1 - Math.pow(rho, 6)));
+        pos.push(x, y, side * h * size * .55);
+      }
+    }
+    for (let i = 0; i < segR; i++) for (let j = 0; j < segT; j++) {
+      const a = base + i * segT + j, b = base + i * segT + (j + 1) % segT, c = a + segT, d = b + segT;
+      if (side > 0) idx.push(a, c, b, b, c, d); else idx.push(a, b, c, b, d, c);
+    }
   }
   const g = new THREE.BufferGeometry();
-  g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
-  g.computeVertexNormals(); // flat because no shared vertices
+  g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setIndex(idx);
+  g.computeVertexNormals();
   return g;
 }
 
 const gold = new THREE.MeshPhysicalMaterial({
-  color: new THREE.Color('#E9B84A'), metalness: 1, roughness: 0.16,
-  clearcoat: 0.6, clearcoatRoughness: 0.12, envMapIntensity: 1.35, flatShading: true,
+  color: new THREE.Color('#E8B64A'), metalness: 1, roughness: 0.13,
+  clearcoat: 0.8, clearcoatRoughness: 0.08, envMapIntensity: 1.2,
 });
-const star = new THREE.Mesh(starGeometry(), gold);
+const star = new THREE.Mesh(jewelGeometry(), gold);
 const rig = new THREE.Group(); rig.add(star); scene.add(rig);
 
-// satellites
+// orbit ring: a thin brushed-gold band around the jewel
+const ring = new THREE.Mesh(new THREE.TorusGeometry(2.45, 0.012, 16, 256), new THREE.MeshPhysicalMaterial({ color: '#F2CE72', metalness: 1, roughness: 0.25, envMapIntensity: 1.2 }));
+ring.rotation.set(Math.PI * .43, 0, Math.PI * .12); rig.add(ring);
+
+// satellites ride the ring
 const sats = [];
 for (let k = 0; k < 3; k++) {
-  const m = new THREE.Mesh(starGeometry({ L: 1, s: 0.22, depth: 0.3 }), gold);
-  m.scale.setScalar(0.16 + k * 0.03); rig.add(m); sats.push(m);
+  const m = new THREE.Mesh(jewelGeometry({ size: 1, segT: 96, segR: 12 }), gold);
+  m.scale.setScalar(0.13 + k * 0.025); rig.add(m); sats.push(m);
 }
 
 // key lights for specular sparkle
@@ -107,7 +114,7 @@ composer.addPass(bloom);
 composer.addPass(new OutputPass());
 
 // ---------- state driven by GSAP (scroll) + pointer ----------
-const state = { x: 2.8, y: 0, z: 0, scale: 1, spin: 0, tilt: 0, dust: 1, halo: .9, intro: 0, exposure: 1.05 };
+const state = { x: 2.75, y: 0, z: 0, scale: 1, spin: 0, tilt: 0, dust: 1, halo: .9, intro: 0, exposure: 1.05 };
 window.ORO3D = { state, ready: true };
 const ptr = { x: 0, y: 0, tx: 0, ty: 0 };
 addEventListener('pointermove', e => { ptr.tx = e.clientX / innerWidth - .5; ptr.ty = e.clientY / innerHeight - .5; }, { passive: true });
@@ -127,16 +134,16 @@ function frame() {
   const dt = Math.min(clock.getDelta(), 0.05), t = clock.elapsedTime;
   ptr.x += (ptr.tx - ptr.x) * Math.min(1, dt * 4); ptr.y += (ptr.ty - ptr.y) * Math.min(1, dt * 4);
   const narrow = camera.aspect < 0.9;
-  const s = state.scale * (narrow ? 0.62 : 0.82) * (0.6 + 0.4 * state.intro);
-  rig.position.set(narrow ? state.x * 0.25 : state.x, (narrow ? 1.15 : 0) + state.y + Math.sin(t * .8) * .06, state.z);
+  const s = state.scale * (narrow ? 0.4 : 0.6) * (0.6 + 0.4 * state.intro);
+  rig.position.set(narrow ? state.x * 0.25 : state.x, (narrow ? 1.5 : 0) + state.y + Math.sin(t * .8) * .06, state.z);
   rig.scale.setScalar(s);
   star.rotation.y = state.spin + (RM ? .35 : Math.sin(t * .45) * .38) + ptr.x * .7;
   star.rotation.x = state.tilt - .12 + ptr.y * .45;
   star.rotation.z = Math.sin(t * .3) * .05;
+  ring.rotation.z = Math.PI * .12 + t * .05; ring.rotation.x = Math.PI * .43 + Math.sin(t * .2) * .05;
   sats.forEach((m, k) => {
-    const a = t * (.42 + k * .08) + k * 2.1, r = 2.5 + k * .45;
-    m.position.set(Math.cos(a) * r, Math.sin(a * .7) * .9, Math.sin(a) * r * .5);
-    m.rotation.y = t * (1 + k * .3);
+    const a = t * (.32 + k * .05) + k * 2.1, v = new THREE.Vector3(Math.cos(a) * 2.45, Math.sin(a) * 2.45, 0).applyEuler(ring.rotation);
+    m.position.copy(v); m.rotation.y = t * (1 + k * .3);
   });
   halo.lookAt(camera.position);
   haloMat.uniforms.op.value = state.halo * state.intro;
