@@ -96,7 +96,7 @@
     const c1 = $('.v-cur'), c2 = $('.v-cur2');
     const q1x = gsap.quickTo(c1, 'x', { duration: .12 }), q1y = gsap.quickTo(c1, 'y', { duration: .12 });
     const q2x = gsap.quickTo(c2, 'x', { duration: .45, ease: 'power3' }), q2y = gsap.quickTo(c2, 'y', { duration: .45, ease: 'power3' });
-    addEventListener('pointermove', e => { q1x(e.clientX); q1y(e.clientY); q2x(e.clientX); q2y(e.clientY); }, { passive: true });
+    addEventListener('pointermove', e => { document.documentElement.classList.add('v-cur-on'); q1x(e.clientX); q1y(e.clientY); q2x(e.clientX); q2y(e.clientY); }, { passive: true });
     document.addEventListener('pointerover', e => { c2.classList.toggle('big', !!(e.target.closest && e.target.closest('a,button,summary,[role=tab]'))); });
   }
   addEventListener('load', () => ScrollTrigger.refresh());
