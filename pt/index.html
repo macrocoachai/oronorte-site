@@ -376,6 +376,38 @@ footer{border-top:1px solid var(--line);padding:56px 0 70px;color:var(--mute);fo
 @media (max-width:900px){#finder .fbox{grid-template-columns:1fr}}
 
 
+
+/* NORTE product section */
+#norte{padding:110px 0}
+.nt-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:64px;align-items:center}
+.nt-copy h2{max-width:none;margin-left:0;margin-right:0;text-align:left;text-wrap:balance}.nt-copy h2>span:first-child{display:block}
+.nt-copy h2 .metal{display:block}
+.nt-lead{color:var(--soft);font:400 18px/1.6 Inter,sans-serif;margin:22px 0 0;max-width:54ch}
+.nt-list{list-style:none;padding:0;margin:26px 0 0;display:grid;gap:12px}
+.nt-list li{display:flex;gap:12px;align-items:flex-start;color:var(--text);font:400 16px/1.5 Inter,sans-serif}
+.nt-list svg{flex:none;width:22px;height:22px;margin-top:1px;fill:none;stroke:var(--gold);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.nt-price{margin:28px 0 0;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;color:var(--soft);font:500 15px/1.4 Inter,sans-serif}
+.nt-price b{font:800 40px/1 Inter,sans-serif;letter-spacing:-.02em}
+.nt-ctas{justify-content:flex-start;margin-top:26px}
+.nt-phone{margin:0;border:1px solid var(--line2);border-radius:32px;background:linear-gradient(180deg,rgba(22,18,10,.92),rgba(8,9,14,.96));box-shadow:0 40px 120px -40px rgba(233,194,90,.35),inset 0 1px 0 rgba(255,243,196,.08);padding:18px;max-width:420px;justify-self:center;width:100%}
+.nt-top{display:flex;align-items:center;gap:10px;padding:6px 6px 14px;border-bottom:1px solid var(--line);font:600 15px Inter,sans-serif}
+.nt-dot{width:9px;height:9px;border-radius:50%;background:var(--good);box-shadow:0 0 12px var(--good)}
+.nt-on{color:var(--mute);font:500 12px Inter,sans-serif}
+.nt-pause{margin-left:auto;min-height:44px;min-width:44px;padding:0 14px;border-radius:999px;border:1px solid var(--line2);background:none;color:var(--soft);font:600 12px Inter,sans-serif;cursor:pointer}
+.nt-msgs{height:400px;overflow:hidden;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 48px);mask-image:linear-gradient(180deg,transparent 0,#000 48px);display:flex;flex-direction:column;justify-content:flex-end;gap:10px;padding:16px 4px 6px}
+.nt-m{max-width:86%;padding:11px 14px;border-radius:16px;font:400 14.5px/1.5 Inter,sans-serif;opacity:0;transform:translateY(8px);transition:opacity .35s ease,transform .35s ease}
+.nt-m.in{opacity:1;transform:none}
+.nt-u{align-self:flex-end;background:#2a2111;color:#FFF3C4;border-bottom-right-radius:6px}
+.nt-b{align-self:flex-start;background:rgba(255,255,255,.04);border:1px solid var(--line);color:var(--text);border-bottom-left-radius:6px}
+.nt-b small{display:block;margin-top:6px;color:#B9A26A;font:500 12px Inter,sans-serif}
+.nt-b.hand small{color:var(--gold2)}
+.nt-typing{align-self:flex-start;display:flex;gap:5px;padding:14px 16px;border-radius:16px;background:rgba(255,255,255,.04);border:1px solid var(--line)}
+.nt-typing i{width:6px;height:6px;border-radius:50%;background:var(--mute);animation:ntb 1s infinite}
+.nt-typing i:nth-child(2){animation-delay:.15s}.nt-typing i:nth-child(3){animation-delay:.3s}
+@keyframes ntb{0%,60%,100%{opacity:.3}30%{opacity:1}}
+.nt-cap{margin:12px 6px 2px;color:var(--mute);font:500 12px/1.4 Inter,sans-serif}
+@media (max-width:900px){.nt-grid{grid-template-columns:1fr;gap:44px}#norte{padding:80px 0}.nt-msgs{height:360px}}
+@media (prefers-reduced-motion:reduce){.nt-m{opacity:1;transform:none}.nt-typing i{animation:none}}
 /* Accessibility & touch pass (UI/UX Pro Max checklist), 2026-12-03 */
 :focus-visible{outline:2px solid #FFF3C4;outline-offset:3px}
 .lang button{min-height:44px;min-width:44px}
@@ -391,6 +423,7 @@ a.brand{display:inline-flex;align-items:center;min-height:44px}
 !function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="init capture register register_once unregister opt_out_capturing has_opted_out_capturing opt_in_capturing reset identify setPersonProperties group getFeatureFlag isFeatureEnabled onFeatureFlags".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
 posthog.init('phc_tZKEFBQ9CUCRkiPMeD6o8LXqHX2rT9R6C66b9TCJ2TLz',{api_host:'https://us.i.posthog.com',persistence:'memory',person_profiles:'never',disable_session_recording:true,mask_all_text:false,capture_pageview:true,capture_pageleave:true,respect_dnt:true});
 </script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Service", "@id": "https://oronorte.com/pilot/#service", "name": "NORTE bilingual support agent (founding pilot)", "serviceType": "AI customer support agent", "provider": {"@id": "https://oronorte.com/#org"}, "areaServed": ["US", "MX"], "availableLanguage": ["en", "es"], "description": "A support agent trained only on a business's own FAQ, prices, hours and policies. Answers customers in English and Spanish, shows its sources, logs every conversation and hands sensitive questions to a person.", "offers": {"@type": "Offer", "price": "197", "priceCurrency": "USD", "url": "https://oronorte.com/pilot/", "description": "Founding pilot, month to month, no setup fee. Full refund in the first 30 days.", "priceSpecification": {"@type": "UnitPriceSpecification", "price": "197", "priceCurrency": "USD", "unitCode": "MON"}}}</script>
 </head>
 <body>
 
@@ -401,6 +434,7 @@ posthog.init('phc_tZKEFBQ9CUCRkiPMeD6o8LXqHX2rT9R6C66b9TCJ2TLz',{api_host:'https
       <span><span class="oro">ORO</span>NORTE</span>
     </a>
     <div class="links" id="links">
+      <a href="#norte" data-t="n_norte">For your business</a>
       <a href="#tour" data-t="n_tour">O tour</a>
       <a href="#demo" data-t="n_built">Demo ao vivo</a>
       <a href="#why" data-t="n_why">Por que ORONORTE</a>
@@ -436,6 +470,34 @@ posthog.init('phc_tZKEFBQ9CUCRkiPMeD6o8LXqHX2rT9R6C66b9TCJ2TLz',{api_host:'https
     <div class="stat reveal"><b class="metal">0</b><span data-t="s4">promessas. Só o livro-caixa.</span></div>
   </div>
 </div>
+
+
+<section id="norte" aria-labelledby="norte-h">
+  <div class="wrap nt-grid">
+    <div class="nt-copy reveal">
+      <div class="eyebrow" data-t="nt_eye">Available now · for your business</div>
+      <h2 id="norte-h"><span data-t="nt_h1">A bilingual support agent</span> <span class="metal" data-t="nt_h2">that never sleeps.</span></h2>
+      <p class="nt-lead" data-t="nt_lead">NORTE answers your customers in English and Spanish, day and night, using only your own prices, hours and policies. It shows where every answer came from, and hands anything sensitive to you.</p>
+      <ul class="nt-list">
+        <li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span data-t="nt_b1">Trained only on what you give it. If it doesn't know, it says so.</span></li>
+        <li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span data-t="nt_b2">Refunds, complaints and anything delicate go straight to you.</span></li>
+        <li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span data-t="nt_b3">A log of every conversation you can read.</span></li>
+        <li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span data-t="nt_b4">Set up from one 30-minute call. Month to month.</span></li>
+      </ul>
+      <p class="nt-price"><b class="metal">$197</b><span data-t="nt_price">/month founding pilot · no setup fee · reserving a spot is free</span></p>
+      <div class="ctas nt-ctas">
+        <a class="btn gold" href="/pilot/" data-t="nt_c1">Is it worth it for me? 1-minute check</a>
+        <a class="btn ghost" href="/support/" data-t="nt_c2">Try NORTE live</a>
+      </div>
+    </div>
+    <figure class="nt-phone reveal" aria-labelledby="nt-cap">
+      <div class="nt-top"><span class="nt-dot" aria-hidden="true"></span><b>NORTE</b><span class="nt-on" data-t="nt_on">Online · EN · ES</span>
+        <button type="button" class="nt-pause" id="ntPause" aria-pressed="false" data-t="nt_pause">Pause</button></div>
+      <div class="nt-msgs" id="ntMsgs" aria-live="off"></div>
+      <figcaption id="nt-cap" class="nt-cap" data-t="nt_cap">Example conversation for a fictional restaurant.</figcaption>
+    </figure>
+  </div>
+</section>
 
 <section id="manifesto" aria-label="Manifesto">
   <div class="wrap" id="mlines"><span class="line">Todo fundador conhece a sensação das 2 da manhã.</span><span class="line">Papéis demais. Horas de menos.</span><span class="line">Ninguém para assumir o turno da noite.</span><span class="line gold">O ORONORTE é a equipe que continua trabalhando enquanto você dorme,</span><span class="line gold">e mostra cada dólar pela manhã.</span></div>
@@ -774,7 +836,7 @@ const AG_KEYS = ['polaris','atlas','vega','orion','sirius','lyra','nova'];
 
 const T = {
 en:{
- n_tour:'The tour',n_built:"What's built",n_why:'Why ORONORTE',n_price:'Pricing',n_faq:'FAQ',n_cta:'Join the founding 100',
+ n_tour:'The tour',n_built:"What's built",n_why:'Why ORONORTE',n_price:'Pricing',n_faq:'FAQ',nt_eye:'Available now · for your business',nt_h1:'A bilingual support agent',nt_h2:'that never sleeps.',nt_lead:"NORTE answers your customers in English and Spanish, day and night, using only your own prices, hours and policies. It shows where every answer came from, and hands anything sensitive to you.",nt_b1:"Trained only on what you give it. If it doesn't know, it says so.",nt_b2:'Refunds, complaints and anything delicate go straight to you.',nt_b3:'A log of every conversation you can read.',nt_b4:'Set up from one 30-minute call. Month to month.',nt_price:'/month founding pilot · no setup fee · reserving a spot is free',nt_c1:'Is it worth it for me? 1-minute check',nt_c2:'Try NORTE live',nt_on:'Online · EN · ES',nt_pause:'Pause',nt_cap:'Example conversation for a fictional restaurant.',n_norte:'For your business',n_cta:'Join the founding 100',
  h_eye:'Your business, pointed north',h_1:'An AI company',h_2:'that works for yours.',
  h_lead:'A CEO agent and a team of AI specialists that research your market, build products, find clients and create content around the clock. Limits written in code. Every dollar recorded in a live ledger. You stay Founder.',
  h_c1:'Take the 2-minute tour',h_c2:'Join the founding 100',h_prom:'No promises. Measured results.',
@@ -839,7 +901,7 @@ en:{
  stage:'oronorte · command center'
 },
 es:{
- n_tour:'El recorrido',n_built:'Qué construimos',n_why:'Por qué ORONORTE',n_price:'Precios',n_faq:'Preguntas',n_cta:'Únete a los 100 fundadores',
+ n_tour:'El recorrido',n_built:'Qué construimos',n_why:'Por qué ORONORTE',n_price:'Precios',n_faq:'Preguntas',nt_eye:'Disponible ya · para tu negocio',nt_h1:'Un agente de soporte bilingüe',nt_h2:'que nunca duerme.',nt_lead:'NORTE atiende a tus clientes en español e inglés, de día y de noche, usando solo tus propios precios, horarios y políticas. Muestra de dónde salió cada respuesta y te pasa lo delicado.',nt_b1:'Entrenado solo con lo que tú le das. Si no sabe, lo dice.',nt_b2:'Reembolsos, quejas y todo lo delicado te llegan directo a ti.',nt_b3:'Un registro de cada conversación que puedes leer.',nt_b4:'Se configura con una llamada de 30 minutos. Mes a mes.',nt_price:'USD/mes piloto fundador · sin costo de configuración · apartar tu lugar es gratis',nt_c1:'¿Me conviene? Evaluación de 1 minuto',nt_c2:'Prueba NORTE en vivo',nt_on:'En línea · ES · EN',nt_pause:'Pausar',nt_cap:'Conversación de ejemplo para un restaurante ficticio.',n_norte:'Para tu negocio',n_cta:'Únete a los 100 fundadores',
  h_eye:'Tu negocio, rumbo al norte',h_1:'Una empresa de IA',h_2:'que trabaja para la tuya.',
  h_lead:'Un agente CEO y un equipo de especialistas de IA que investigan tu mercado, crean productos, encuentran clientes y generan contenido las 24 horas. Límites escritos en el código. Cada dólar registrado en un libro contable en vivo. Tú sigues siendo el Fundador.',
  h_c1:'Haz el recorrido de 2 minutos',h_c2:'Únete a los 100 fundadores',h_prom:'Sin promesas. Resultados medibles.',
@@ -904,7 +966,7 @@ es:{
  stage:'oronorte · centro de mando'
 },
 pt:{
- n_tour:'O tour',n_built:'O que construímos',n_why:'Por que ORONORTE',n_price:'Preços',n_faq:'Perguntas',n_cta:'Entre para os 100 fundadores',
+ n_tour:'O tour',n_built:'O que construímos',n_why:'Por que ORONORTE',n_price:'Preços',n_faq:'Perguntas',nt_eye:'Disponível agora · para o seu negócio',nt_h1:'Um agente de suporte bilíngue',nt_h2:'que nunca dorme.',nt_lead:'O NORTE atende seus clientes em inglês e espanhol, dia e noite, usando apenas seus próprios preços, horários e políticas. Mostra de onde veio cada resposta e passa para você tudo o que é delicado.',nt_b1:'Treinado só com o que você fornece. Se não sabe, diz que não sabe.',nt_b2:'Reembolsos, reclamações e tudo o que é delicado vão direto para você.',nt_b3:'Um registro de cada conversa que você pode ler.',nt_b4:'Configurado em uma ligação de 30 minutos. Mês a mês.',nt_price:'USD/mês piloto fundador · sem taxa de configuração · reservar sua vaga é grátis',nt_c1:'Vale a pena para mim? Teste de 1 minuto',nt_c2:'Experimente o NORTE ao vivo',nt_on:'Online · EN · ES',nt_pause:'Pausar',nt_cap:'Conversa de exemplo para um restaurante fictício.',n_norte:'Para o seu negócio',n_cta:'Entre para os 100 fundadores',
  h_eye:'Seu negócio, rumo ao norte',h_1:'Uma empresa de IA',h_2:'que trabalha para a sua.',
  h_lead:'Um agente CEO e uma equipe de especialistas em IA que pesquisam seu mercado, criam produtos, encontram clientes e produzem conteúdo 24 horas por dia. Limites escritos no código. Cada dólar registrado em um livro-caixa ao vivo. Você continua sendo o Fundador.',
  h_c1:'Faça o tour de 2 minutos',h_c2:'Entre para os 100 fundadores',h_prom:'Sem promessas. Resultados medidos.',
@@ -1488,5 +1550,34 @@ function renderV3() {
 
 render();
 </script><script src="/engine3d.js"></script>
+
+<script>
+/* NORTE demo chat: scripted example, pauses offscreen, static under reduced motion */
+(function(){
+ const S={
+  en:[['u',"Hi! Do you deliver to Burbank?"],['b',"Yes. Delivery to Burbank is free on orders over $40, from 11 am to 9 pm.","Source: Delivery policy"],['u',"¿Y tienen opciones vegetarianas?"],['b',"Sí. Tenemos 6 platillos vegetarianos; están marcados con una hoja en el menú.","Fuente: Menú"],['u',"My last order arrived cold. I want a refund."],['b',"I'm sorry about that. Refunds are handled by a person, so I've sent your case to the owner with your order details. They'll reply today.","Handed to a human · logged",1]],
+  es:[['u',"¡Hola! ¿Hacen entregas en Coyoacán?"],['b',"Sí. La entrega en Coyoacán es gratis en pedidos de más de $400, de 11 am a 9 pm.","Fuente: Política de entregas"],['u',"Do you have vegetarian options?"],['b',"Yes. We have 6 vegetarian dishes; they're marked with a leaf on the menu.","Source: Menu"],['u',"Mi último pedido llegó frío. Quiero un reembolso."],['b',"Lo siento mucho. Los reembolsos los atiende una persona, así que ya le pasé tu caso al dueño con los datos de tu pedido. Te responde hoy.","Enviado a una persona · registrado",1]],
+  pt:[['u',"Oi! Vocês entregam em Pinheiros?"],['b',"Sim. A entrega em Pinheiros é grátis em pedidos acima de R$80, das 11h às 21h.","Fonte: Política de entrega"],['u',"¿Tienen opciones vegetarianas?"],['b',"Sí. Tenemos 6 platillos vegetarianos; están marcados con una hoja en el menú.","Fuente: Menú"],['u',"Meu último pedido chegou frio. Quero reembolso."],['b',"Sinto muito. Reembolsos são tratados por uma pessoa, então enviei seu caso ao dono com os dados do pedido. Ele responde hoje.","Enviado a uma pessoa · registrado",1]]};
+ const box=document.getElementById('ntMsgs'),btn=document.getElementById('ntPause');if(!box)return;
+ const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ let i=0,timer=null,paused=false,visible=false,gen=0;
+ const lang=()=>{const l=(document.documentElement.lang||'en').slice(0,2);return S[l]?l:'en'};
+ function bubble(m,instant){const d=document.createElement('div');d.className='nt-m '+(m[0]==='u'?'nt-u':'nt-b'+(m[3]?' hand':''));d.textContent=m[1];if(m[2]){const s=document.createElement('small');s.textContent=m[2];d.append(s)}box.append(d);if(instant)d.classList.add('in');else requestAnimationFrame(()=>requestAnimationFrame(()=>d.classList.add('in')))}
+ function staticAll(){box.replaceChildren();S[lang()].forEach(m=>bubble(m,true))}
+ function step(g){if(g!==gen||paused||!visible)return;const sc=S[lang()];
+  if(i>=sc.length){timer=setTimeout(()=>{if(g!==gen)return;box.replaceChildren();i=0;step(g)},4500);return}
+  const m=sc[i];
+  if(m[0]==='b'){const t=document.createElement('div');t.className='nt-typing';t.setAttribute('aria-hidden','true');t.innerHTML='<i></i><i></i><i></i>';box.append(t);
+   timer=setTimeout(()=>{if(g!==gen)return;t.remove();bubble(m);i++;timer=setTimeout(()=>step(g),1700)},1100)}
+  else{bubble(m);i++;timer=setTimeout(()=>step(g),1100)}}
+ function restart(){gen++;clearTimeout(timer);box.replaceChildren();i=0;if(rm||paused)staticAll();else step(gen)}
+ if(rm){staticAll();btn.hidden=true}
+ new IntersectionObserver(es=>es.forEach(e=>{visible=e.isIntersecting;if(rm)return;if(visible&&!paused){gen++;clearTimeout(timer);step(gen)}else{clearTimeout(timer)}}),{threshold:.25}).observe(box);
+ btn.addEventListener('click',()=>{paused=!paused;btn.setAttribute('aria-pressed',String(paused));const L={en:['Pause','Play'],es:['Pausar','Reproducir'],pt:['Pausar','Reproduzir']}[lang()];btn.textContent=paused?L[1]:L[0];
+  if(paused){clearTimeout(timer);gen++;staticAll()}else restart()});
+ new MutationObserver(()=>{const L={en:['Pause','Play'],es:['Pausar','Reproducir'],pt:['Pausar','Reproduzir']}[lang()];btn.textContent=paused?L[1]:L[0];restart()}).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+ document.querySelectorAll('#norte a').forEach(a=>a.addEventListener('click',()=>{try{window.posthog&&posthog.capture('norte_section_click',{to:a.getAttribute('href'),lang:lang()})}catch(_){}}));
+})();
+</script>
 </body>
 </html>

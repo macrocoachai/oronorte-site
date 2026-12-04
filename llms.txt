@@ -1,0 +1,24 @@
+# ORONORTE
+
+> ORONORTE builds AI agents for small businesses, run with written limits and a public ledger. Bilingual (English and Spanish; Portuguese site available). Founded by Diego K. Currier. Contact: hello@oronorte.com
+
+ORONORTE makes no promises of income or results. Each pilot records a business's starting numbers so the owner can judge results for themselves.
+
+## Product available now
+
+- [NORTE bilingual support agent, founding pilot](https://oronorte.com/pilot/): an AI support agent trained only on a business's own FAQ, prices, hours and policies. It answers customers in English and Spanish, shows the source of each answer, logs every conversation, and hands refunds, complaints and sensitive questions to a person. $197 USD per month, month to month, no setup fee for founding pilots, full refund in the first 30 days. The page includes a 1-minute fit check that tells low-volume businesses (fewer than 20 customer questions a week) that it is probably not worth it for them yet.
+- [Try NORTE live](https://oronorte.com/support/): a public demo that answers questions about ORONORTE from its published FAQ.
+
+## Learn more
+
+- [Home (EN)](https://oronorte.com/), [Inicio (ES)](https://oronorte.com/es/), [Início (PT)](https://oronorte.com/pt/)
+- [Free AI-readiness check](https://oronorte.com/start/): 6 yes/no questions with practical tips.
+- [How the agent team is organized](https://oronorte.com/org-chart/)
+- [Privacy](https://oronorte.com/privacy.html) · [Terms](https://oronorte.com/terms.html)
+
+## Social
+
+- Instagram: https://www.instagram.com/oronorteai/
+- TikTok: https://www.tiktok.com/@diegocurrier
+- YouTube: https://www.youtube.com/@oronorte_ai
+- Facebook: https://www.facebook.com/oronorteai
