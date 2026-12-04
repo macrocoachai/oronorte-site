@@ -459,6 +459,17 @@ a.brand{display:inline-flex;align-items:center;min-height:44px}
 .links a,.nav .btn,.platbtn{white-space:nowrap}
 @media (min-width:981px){.links{gap:20px}.links a{font-size:14px}}
 @media (min-width:981px) and (max-width:1380px){.links a[href="#why"],.links a[href="#demo"]{display:none}}
+
+.letter{grid-template-columns:auto 1fr 280px!important;align-items:start}
+.fvid{margin:0;display:grid;gap:12px}
+.fvid-frame{position:relative;border-radius:22px;overflow:hidden;border:1px solid var(--line2);box-shadow:0 40px 100px -40px rgba(233,194,90,.45);aspect-ratio:9/16;background:#000}
+.fvid video{width:100%;height:100%;object-fit:cover;display:block}
+.fvid-play{position:absolute;inset:0;display:grid;place-items:center;background:linear-gradient(180deg,transparent 55%,rgba(4,5,10,.55));border:0;cursor:pointer;padding:0}
+.fvid-play svg{width:76px;height:76px;transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.fvid-play:hover svg{transform:scale(1.08)}
+.fvid figcaption{display:grid;gap:4px}.fvid figcaption b{font:600 15px Inter;color:var(--text)}.fvid figcaption span{font:400 13px/1.45 Inter;color:var(--mute)}
+@media (max-width:980px){.letter{grid-template-columns:1fr!important}.fvid{max-width:340px;justify-self:center;width:100%}}
+#wl .btn{white-space:nowrap;min-width:max-content}
 </style>
 <script>/* PostHog web analytics: no cookies, no local storage, no session replay, inputs never recorded */
 !function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="init capture register register_once unregister opt_out_capturing has_opted_out_capturing opt_in_capturing reset identify setPersonProperties group getFeatureFlag isFeatureEnabled onFeatureFlags".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
@@ -725,6 +736,13 @@ posthog.init('phc_tZKEFBQ9CUCRkiPMeD6o8LXqHX2rT9R6C66b9TCJ2TLz',{api_host:'https
         <blockquote id="letter"><p>Nasci em Burlington, Vermont, cresci em Corrientes, na Argentina, e voltei aos Estados Unidos aos doze anos. Desde então criei negócios em fitness, vendas, invenção de produtos, alimentos e bebidas, construção, capital de risco e moda, dos dois lados da fronteira.</p><p>Cada um deles me ensinou a mesma lição: a parte mais difícil de um negócio não é a ideia. É carregar tudo ao mesmo tempo.</p><p>Criei o ORONORTE para dar a cada fundador a equipe que eu gostaria de ter tido: uma que trabalha a noite toda, fala o idioma dos seus clientes e mostra cada dólar pela manhã. Sem promessas. Só uma estrela do norte e um livro-caixa que diz a verdade.</p></blockquote>
         <cite data-t="r_sig">Diego K. Currier · Fundador, ORONORTE</cite>
       </div>
+      <figure class="fvid">
+        <div class="fvid-frame">
+          <video id="fvideo" preload="none" playsinline poster="/media/web/founder-en.jpg" data-en="/media/web/founder-en.mp4" data-es="/media/web/founder-es.mp4" aria-label="Video: a short note from Diego K. Currier, founder of ORONORTE, with English and Spanish captions"></video>
+          <button class="fvid-play" type="button" aria-label="Play the video"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="31" fill="rgba(4,5,10,.55)" stroke="#F7DC86" stroke-width="1.2"/><path d="M26 20 L46 32 L26 44 Z" fill="#F7DC86"/></svg></button>
+        </div>
+        <figcaption><b data-t="v_fv1">Ouça do Diego</b><span data-t="v_fv2">Menos de 20 segundos · toque para ouvir · legendas em inglês e espanhol</span></figcaption>
+      </figure>
     </div>
   </div>
 </section>
@@ -1627,5 +1645,11 @@ render();
  document.querySelectorAll('#norte a').forEach(a=>a.addEventListener('click',()=>{try{window.posthog&&posthog.capture('norte_section_click',{to:a.getAttribute('href'),lang:lang()})}catch(_){}}));
 })();
 </script>
+<script>(()=>{const v=document.getElementById('fvideo'),b=document.querySelector('.fvid-play');if(!v)return;
+const pick=()=>{const l=document.documentElement.lang==='es'?'es':'en';return l};
+const syncPoster=()=>{if(v.paused&&!v.currentSrc){v.poster='/media/web/founder-'+pick()+'.jpg'}};
+document.querySelectorAll('[data-l]').forEach(x=>x.addEventListener('click',()=>setTimeout(syncPoster,30)));
+b.addEventListener('click',()=>{if(!v.currentSrc){v.src=v.dataset[pick()]}v.controls=true;b.hidden=true;v.play().catch(()=>{});try{window.posthog&&posthog.capture('founder_video_play',{lang:document.documentElement.lang})}catch(e){}});
+v.addEventListener('ended',()=>{b.hidden=false;v.controls=false});})();</script>
 </body>
 </html>

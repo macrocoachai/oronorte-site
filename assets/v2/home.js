@@ -88,7 +88,7 @@
   });
   gsap.timeline({ scrollTrigger: { trigger: '.v-marquee', start: 'top bottom', end: 'bottom top', scrub: 1 } })
     .to(S, { x: 0, y: narrow ? .4 : 0, z: 0, scale: .55, dust: 1.4, halo: .6, spin: Math.PI * 3, ease: 'none' });
-  gsap.timeline({ scrollTrigger: { trigger: '.v-marquee', start: 'bottom 60%', end: 'bottom top', scrub: 1 } })
+  gsap.timeline({ scrollTrigger: { trigger: '.v-marquee', start: 'top 85%', end: 'top 25%', scrub: 1 } })
     .to(S, { intro: 0, dust: 0, halo: 0, ease: 'none' });
 
   // cursor + magnetic buttons (mouse only)

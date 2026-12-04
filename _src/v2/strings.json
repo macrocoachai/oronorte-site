@@ -38,7 +38,9 @@
   "v_p5": "Pricing",
   "v_p5d": "NORTE and the team plans",
   "v_p6": "FAQ",
-  "v_p6d": "Straight answers"
+  "v_p6d": "Straight answers",
+  "v_fv1": "Hear it from Diego",
+  "v_fv2": "Under 20 seconds · tap for sound · English and Spanish captions"
  },
  "es": {
   "v_eye": "NORTE · soporte con IA bilingüe",
@@ -79,7 +81,9 @@
   "v_p5": "Precios",
   "v_p5d": "NORTE y los planes de equipo",
   "v_p6": "Preguntas",
-  "v_p6d": "Respuestas directas"
+  "v_p6d": "Respuestas directas",
+  "v_fv1": "Escúchalo de Diego",
+  "v_fv2": "Menos de 20 segundos · toca para escuchar · subtítulos en español e inglés"
  },
  "pt": {
   "v_eye": "NORTE · suporte bilíngue com IA",
@@ -120,6 +124,8 @@
   "v_p5": "Preços",
   "v_p5d": "NORTE e os planos de equipe",
   "v_p6": "Perguntas",
-  "v_p6d": "Respostas diretas"
+  "v_p6d": "Respostas diretas",
+  "v_fv1": "Ouça do Diego",
+  "v_fv2": "Menos de 20 segundos · toque para ouvir · legendas em inglês e espanhol"
  }
 }
