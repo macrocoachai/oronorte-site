@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ORONORTE · Your business, open all night (preview)</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="/icon.svg">
+<style>
+:root{--ink:#04050A;--text:#F2EEE4;--soft:#C9C2B2;--mute:#8E8878;--gold:#E9C25A;--gold2:#F7DC86;--line:rgba(255,236,190,.12);--line2:rgba(255,236,190,.24);
+--metal:linear-gradient(120deg,#B8872E 0%,#FFF3C4 28%,#E9C25A 46%,#A97B26 66%,#F7DC86 100%);--ease:cubic-bezier(.2,.7,.2,1)}
+*{box-sizing:border-box}html,body{margin:0;background:var(--ink);color:var(--text);font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:2px solid #FFF3C4;outline-offset:4px}
+#gl{position:fixed;inset:0;width:100vw;height:100vh;z-index:0;pointer-events:none}
+.grain{position:fixed;inset:-50%;z-index:1;pointer-events:none;opacity:.05;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");animation:gr 1.2s steps(6) infinite}
+@keyframes gr{0%{transform:translate(0,0)}25%{transform:translate(-4%,3%)}50%{transform:translate(3%,-5%)}75%{transform:translate(-2%,-2%)}100%{transform:translate(0,0)}}
+.vignette{position:fixed;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse 120% 90% at 50% 40%,transparent 55%,rgba(4,5,10,.85) 100%)}
+/* nav */
+nav{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;align-items:center;gap:22px;padding:18px clamp(18px,4vw,56px);mix-blend-mode:normal}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:700;letter-spacing:.32em;font-size:13px;min-height:44px}
+nav .sp{flex:1}
+.lang{display:flex;border:1px solid var(--line2);border-radius:999px;overflow:hidden;backdrop-filter:blur(8px)}
+.lang a{min-width:44px;min-height:40px;display:grid;place-items:center;text-decoration:none;font:600 12px Inter;color:var(--soft)}
+.lang a[aria-current=true]{background:var(--gold2);color:#140E04}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 28px;border-radius:999px;text-decoration:none;font:600 15px/1 Inter;letter-spacing:.01em;position:relative;overflow:hidden;white-space:nowrap}
+.btn.gold{background:linear-gradient(135deg,#FCE7A2 0%,#E9C25A 48%,#C2913A 100%);color:#140E04;box-shadow:0 18px 60px -18px rgba(233,194,90,.75),inset 0 1px 0 rgba(255,255,255,.55)}
+.btn.gold::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.6) 50%,transparent 65%);transform:translateX(-120%);transition:transform .8s ease}
+.btn.gold:hover::after{transform:translateX(120%)}
+.btn.ghost{border:1px solid var(--line2);color:var(--text);backdrop-filter:blur(10px);background:rgba(255,255,255,.03)}
+.btn.sm{min-height:44px;padding:0 18px;font-size:13px}
+/* loader */
+#loader{position:fixed;inset:0;z-index:50;background:var(--ink);display:grid;place-items:center}
+#loader .in{display:grid;justify-items:center;gap:22px}
+#loader svg{width:92px;height:92px;overflow:visible}
+#loader path{fill:none;stroke:url(#lg);stroke-width:1.4;stroke-linejoin:round}
+#loader .word{font:700 14px Inter;letter-spacing:.6em;padding-left:.6em;color:var(--gold2);overflow:hidden}
+#loader .word span{display:inline-block}
+#loader .count{font:500 12px ui-monospace,Menlo,monospace;color:var(--mute);letter-spacing:.2em}
+/* layout */
+#smooth-wrapper{position:relative;z-index:2}
+section{position:relative;padding:0 clamp(20px,5vw,72px)}
+.eyebrow{font:600 12px/1 Inter;letter-spacing:.36em;text-transform:uppercase;color:var(--gold)}
+.metal,.metal div:not(:has(div)){background:var(--metal);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+/* hero */
+.hero{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center;max-width:1440px;margin:0 auto}
+.hero h1{margin:26px 0 0;font:800 clamp(52px,10.5vw,176px)/.9 Inter,sans-serif;letter-spacing:-.045em;max-width:12ch}
+.hero h1 .ln{display:block;overflow:hidden;padding-bottom:.06em}
+.hero h1 .ln2{font-weight:300;font-style:italic;letter-spacing:-.04em}
+.hero .sub{max-width:520px;margin:30px 0 0;font:400 clamp(17px,1.5vw,20px)/1.55 Inter;color:var(--soft)}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:36px}
+.hint{position:absolute;bottom:28px;left:clamp(20px,5vw,72px);display:flex;align-items:center;gap:12px;font:500 11.5px Inter;letter-spacing:.3em;color:var(--mute);text-transform:uppercase}
+.hint i{width:1px;height:46px;background:linear-gradient(var(--gold),transparent);display:block;transform-origin:top;animation:hint 2.2s var(--ease) infinite}
+@keyframes hint{0%{transform:scaleY(0)}50%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
+/* story */
+.story{min-height:100vh;max-width:1440px;margin:0 auto}
+.story-inner{min-height:100vh;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:6vw}
+.chapters{position:relative}
+.ch{padding:10vh 0}
+.ch .n{font:500 13px ui-monospace,Menlo,monospace;color:var(--gold);letter-spacing:.2em}
+.ch h2{margin:16px 0 0;font:700 clamp(36px,5vw,76px)/1 Inter;letter-spacing:-.035em}
+.ch p{margin:18px 0 0;max-width:440px;color:var(--soft);font-size:18px;line-height:1.55}
+.motion .chapters{height:52vh}
+.motion .ch{position:absolute;inset:0;padding:0;display:flex;flex-direction:column;justify-content:center}
+.phone{justify-self:center;width:min(400px,92%);border-radius:36px;padding:16px;background:linear-gradient(180deg,rgba(28,22,12,.72),rgba(8,9,14,.82));border:1px solid var(--line2);backdrop-filter:blur(18px);box-shadow:0 50px 140px -40px rgba(233,194,90,.45),inset 0 1px 0 rgba(255,243,196,.12)}
+.phone .top{display:flex;align-items:center;gap:10px;padding:8px 8px 14px;border-bottom:1px solid var(--line);font:600 15px Inter}
+.phone .dot{width:9px;height:9px;border-radius:50%;background:#7FD1A8;box-shadow:0 0 12px #7FD1A8}
+.phone .on{color:var(--mute);font:500 12px Inter}
+.msgs{display:flex;flex-direction:column;gap:12px;padding:18px 6px 8px;min-height:380px;justify-content:flex-end}
+.m{max-width:86%;padding:12px 15px;border-radius:18px;font:400 15px/1.5 Inter}
+.m.u{align-self:flex-end;background:#2a2111;color:#FFF3C4;border-bottom-right-radius:6px}
+.m.b{align-self:flex-start;background:rgba(255,255,255,.05);border:1px solid var(--line);border-bottom-left-radius:6px}
+.m small{display:block;margin-top:6px;font:500 12px Inter;color:#C9AE6E}
+.m.h small{color:var(--gold2)}
+.m .tm{display:block;font:500 11.5px ui-monospace,Menlo,monospace;color:var(--mute);margin-bottom:4px}
+.cap{margin:10px 8px 2px;font:500 12px Inter;color:var(--mute)}
+/* marquee */
+.marquee{padding:12vh 0;overflow:hidden;position:relative;z-index:2}
+.row{display:flex;white-space:nowrap;will-change:transform}
+.row span{font:800 clamp(64px,11vw,190px)/1 Inter;letter-spacing:-.04em;padding-right:.35em;color:transparent;-webkit-text-stroke:1.2px rgba(247,220,134,.55)}
+.row span.f{color:var(--text);-webkit-text-stroke:0}
+.row span.g{background:var(--metal);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;-webkit-text-stroke:0}
+/* offer */
+.offer{min-height:100vh;display:grid;place-items:center;text-align:center}
+.offer .big{font:800 clamp(110px,22vw,360px)/.85 Inter;letter-spacing:-.06em;margin:18px 0 0}
+.offer .per{font:300 clamp(22px,2.4vw,34px) Inter;color:var(--soft);margin-top:8px}
+.offer ul{list-style:none;padding:0;margin:34px auto 0;display:flex;flex-wrap:wrap;justify-content:center;gap:10px;max-width:820px}
+.offer li{border:1px solid var(--line2);border-radius:999px;padding:12px 18px;font:500 14px Inter;color:var(--soft);backdrop-filter:blur(8px);background:rgba(255,255,255,.02)}
+.offer .ctas{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:36px}
+.offer .fine{margin-top:18px;color:var(--mute);font-size:13px}
+/* final */
+.final{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:34px}
+.final h2{font:800 clamp(56px,11vw,190px)/.9 Inter;letter-spacing:-.05em;margin:0;max-width:10ch}
+footer{position:relative;z-index:2;padding:40px clamp(20px,5vw,72px);display:flex;flex-wrap:wrap;gap:18px;justify-content:space-between;color:var(--mute);font-size:13px;border-top:1px solid var(--line)}
+footer a{color:var(--soft);text-decoration:none;display:inline-block;padding:12px 0}
+/* cursor */
+.cur,.cur2{position:fixed;left:0;top:0;z-index:60;pointer-events:none;border-radius:50%;transform:translate(-50%,-50%)}
+.cur{width:8px;height:8px;background:var(--gold2)}
+.cur2{width:42px;height:42px;border:1px solid rgba(247,220,134,.6);transition:width .3s var(--ease),height .3s var(--ease),background .3s}
+.cur2.big{width:84px;height:84px;background:rgba(247,220,134,.08)}
+@media (hover:none),(pointer:coarse){.cur,.cur2{display:none}}
+/* mobile */
+@media (max-width:820px){
+ .hero{justify-content:flex-end;padding-bottom:110px}
+ .story-inner{grid-template-columns:1fr;gap:4vh;padding:12vh 0}
+ .motion .story-inner{padding:0;align-content:center}
+ .motion .chapters{height:30vh}
+ .msgs{min-height:300px}
+ .ch h2{font-size:clamp(32px,9vw,48px)}
+ nav .btn.sm{display:none}
+}
+.no-gl #gl{display:none}
+@media (prefers-reduced-motion:reduce){.grain,.hint i{animation:none}}
+</style>
+</head>
+<body>
+<canvas id="gl" aria-hidden="true"></canvas>
+<div class="grain" aria-hidden="true"></div><div class="vignette" aria-hidden="true"></div>
+<div class="cur" aria-hidden="true"></div><div class="cur2" aria-hidden="true"></div>
+
+<div id="loader" aria-hidden="true"><div class="in">
+  <svg viewBox="-50 -50 100 100"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9A6E22"/><stop offset=".5" stop-color="#FFF3C4"/><stop offset="1" stop-color="#D9AE4E"/></linearGradient></defs>
+  <path id="lstar" d="M0 -48 L7 -7 L48 0 L7 7 L0 48 L-7 7 L-48 0 L-7 -7 Z"/></svg>
+  <div class="word"><span>O</span><span>R</span><span>O</span><span>N</span><span>O</span><span>R</span><span>T</span><span>E</span></div>
+  <div class="count">000</div></div></div>
+
+<nav aria-label="Main">
+  <a class="brand" href="/"><svg width="22" height="22" viewBox="-50 -50 100 100" aria-hidden="true"><path d="M0 -48 L7 -7 L48 0 L7 7 L0 48 L-7 7 L-48 0 L-7 -7 Z" fill="url(#lg)"/></svg>ORONORTE</a>
+  <span class="sp"></span>
+  <div class="lang" role="group" aria-label="Language"><a href="?lang=en" data-l="en">EN</a><a href="?lang=es" data-l="es">ES</a></div>
+  <a class="btn gold sm" href="/pilot/" data-t="navcta">Get NORTE</a>
+</nav>
+
+<div id="smooth-wrapper"><div id="smooth-content">
+<main>
+  <section class="hero" id="top">
+    <div class="eyebrow" data-t="eye">NORTE · bilingual AI support</div>
+    <h1><span class="ln ln1" data-t="h1a">Your business,</span><span class="ln ln2 metal" data-t="h1b">open all night.</span></h1>
+    <p class="sub" data-t="sub">NORTE answers your customers in English and Spanish at any hour, using only your own prices, hours and policies. Anything delicate goes straight to you.</p>
+    <div class="ctas"><a class="btn gold" href="/pilot/" data-t="c1">Is it worth it for me? 1-minute check</a><a class="btn ghost" href="/support/" data-t="c2">Talk to NORTE now</a></div>
+    <div class="hint" aria-hidden="true"><i></i><span data-t="hint">Scroll</span></div>
+  </section>
+
+  <section class="story" id="story">
+    <div class="story-inner">
+      <div class="chapters">
+        <div class="ch c1"><span class="n">01</span><h2 data-t="s1h">2:47 a.m.<br>A customer writes.</h2><p data-t="s1p">You're asleep. Your competitor's inbox is too.</p></div>
+        <div class="ch c2"><span class="n">02</span><h2 data-t="s2h">NORTE answers.<br><span class="metal">With the source.</span></h2><p data-t="s2p">Only from what you gave it: your menu, prices, hours and policies. If it doesn't know, it says so.</p></div>
+        <div class="ch c3"><span class="n">03</span><h2 data-t="s3h">Anything delicate<br>goes to you.</h2><p data-t="s3p">Refunds, complaints, medical or legal questions: handed to a person and logged, so you see every conversation.</p></div>
+      </div>
+      <figure class="phone" aria-labelledby="pcap"><div class="top"><span class="dot"></span><b>NORTE</b><span class="on" data-t="online">Online · EN · ES</span></div>
+        <div class="msgs">
+          <div class="m u b1"><span class="tm">2:47 AM</span><span data-t="m1">Hi! Do you deliver to Burbank tonight?</span></div>
+          <div class="m b b2"><span data-t="m2">Yes. Delivery to Burbank is free on orders over $40, until 2 am on weekends.</span><small data-t="m2s">Source: Delivery policy</small></div>
+          <div class="m u b3"><span data-t="m3">¿Y si mi pedido llega mal?</span></div>
+          <div class="m b h b4"><span data-t="m4">Lo siento. Eso lo atiende una persona: ya le pasé tu caso al dueño. Te responde en cuanto abra.</span><small data-t="m4s">Enviado a una persona · registrado</small></div>
+        </div>
+        <figcaption class="cap" id="pcap" data-t="cap">Example conversation for a fictional restaurant.</figcaption></figure>
+    </div>
+  </section>
+
+  <div class="marquee" aria-hidden="true">
+    <div class="row r1"><span>English</span><span class="g">Español</span><span>24/7</span><span class="f">Sources shown</span><span>English</span><span class="g">Español</span><span>24/7</span><span class="f">Sources shown</span></div>
+    <div class="row r2"><span class="f">Human handoff</span><span>Every chat logged</span><span class="g">Your rules</span><span>No guessing</span><span class="f">Human handoff</span><span>Every chat logged</span><span class="g">Your rules</span><span>No guessing</span></div>
+  </div>
+
+  <section class="offer" id="offer"><div>
+    <div class="eyebrow" data-t="oeye">Founding pilot</div>
+    <div class="big metal"><span>$</span><span class="num">197</span></div>
+    <div class="per" data-t="oper">per month · month to month</div>
+    <ul><li data-t="o1">No setup fee</li><li data-t="o2">Live from one 30-minute call</li><li data-t="o3">Full refund in the first 30 days</li><li data-t="o4">Reserving a spot is free</li></ul>
+    <div class="ctas"><a class="btn gold" href="/pilot/" data-t="oc1">Check if it's worth it for you</a><a class="btn ghost" href="/support/" data-t="oc2">Try the live demo</a></div>
+    <p class="fine" data-t="ofine">No promises of income or results. We write down your starting numbers on day one so you can judge it yourself.</p>
+  </div></section>
+
+  <section class="final"><h2 data-t="fh"><span class="metal">Never</span> leave a customer waiting.</h2>
+    <a class="btn gold" href="/pilot/" data-t="fc">Start with the 1-minute check</a></section>
+</main>
+<footer><span>© ORONORTE · <span data-t="foot">No promises. Measured results.</span></span><span><a href="/">oronorte.com</a> · <a href="/privacy.html" data-t="priv">Privacy</a> · <a href="mailto:hello@oronorte.com">hello@oronorte.com</a></span></footer>
+</div></div>
+
+<script>
+/* copy (EN/ES) */
+const T={es:{navcta:'Obtén NORTE',eye:'NORTE · soporte con IA bilingüe',h1a:'Tu negocio,',h1b:'abierto toda la noche.',sub:'NORTE atiende a tus clientes en español e inglés a cualquier hora, usando solo tus propios precios, horarios y políticas. Lo delicado te llega directo a ti.',c1:'¿Me conviene? Evaluación de 1 minuto',c2:'Habla con NORTE ahora',hint:'Desliza',
+s1h:'2:47 a.m.<br>Un cliente escribe.',s1p:'Tú estás dormido. La bandeja de tu competencia también.',s2h:'NORTE responde.<br><span class="metal">Con la fuente.</span>',s2p:'Solo con lo que tú le diste: tu menú, precios, horarios y políticas. Si no sabe, lo dice.',s3h:'Lo delicado<br>te llega a ti.',s3p:'Reembolsos, quejas, preguntas médicas o legales: pasan a una persona y quedan registradas, para que veas cada conversación.',
+online:'En línea · ES · EN',m1:'¡Hola! ¿Hacen entregas en Coyoacán hoy en la noche?',m2:'Sí. La entrega en Coyoacán es gratis en pedidos de más de $400, hasta las 2 am los fines de semana.',m2s:'Fuente: Política de entregas',m3:'And what if my order arrives wrong?',m4:"I'm sorry. A person handles that, so I've sent your case to the owner. They'll reply as soon as they open.",m4s:'Handed to a human · logged',cap:'Conversación de ejemplo para un restaurante ficticio.',
+oeye:'Piloto fundador',oper:'USD al mes · mes a mes',o1:'Sin costo de configuración',o2:'Funcionando con una llamada de 30 minutos',o3:'Reembolso completo en los primeros 30 días',o4:'Apartar tu lugar es gratis',oc1:'Ve si te conviene',oc2:'Prueba la demo en vivo',ofine:'No prometemos ingresos ni resultados. Anotamos tus números iniciales el primer día para que tú mismo lo juzgues.',
+fh:'<span class="metal">Nunca</span> dejes a un cliente esperando.',fc:'Empieza con la evaluación de 1 minuto',foot:'Sin promesas. Resultados medibles.',priv:'Privacidad'}};
+const L=(new URLSearchParams(location.search).get('lang')||navigator.language||'en').toLowerCase().startsWith('es')?'es':'en';
+document.documentElement.lang=L;
+if(T[L])document.querySelectorAll('[data-t]').forEach(e=>{const v=T[L][e.dataset.t];if(v!=null)e.innerHTML=v});
+document.querySelectorAll('.lang a').forEach(a=>a.setAttribute('aria-current',String(a.dataset.l===L)));
+if(L==='es'){document.querySelector('.r1').innerHTML='<span>Español</span><span class="g">English</span><span>24/7</span><span class="f">Con fuentes</span><span>Español</span><span class="g">English</span><span>24/7</span><span class="f">Con fuentes</span>';
+ document.querySelector('.r2').innerHTML='<span class="f">Pasa a una persona</span><span>Todo registrado</span><span class="g">Tus reglas</span><span>Sin adivinar</span><span class="f">Pasa a una persona</span><span>Todo registrado</span><span class="g">Tus reglas</span><span>Sin adivinar</span>'}
+</script>
+<script src="js/gsap.min.js"></script><script src="js/ScrollTrigger.min.js"></script><script src="js/SplitText.min.js"></script><script src="js/ScrollSmoother.min.js"></script>
+<script src="js/scene.min.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

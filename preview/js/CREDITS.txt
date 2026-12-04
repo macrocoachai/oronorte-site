@@ -1,0 +1,2 @@
+GSAP 3.15.1 (greensock/GSAP dist), Standard 'No Charge' license: https://gsap.com/standard-license
+three.js r187 (MIT, see LICENSE-three.txt), bundled into scene.min.js with esbuild from /_src/v2/scene.js
