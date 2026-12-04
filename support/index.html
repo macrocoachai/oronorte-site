@@ -27,6 +27,14 @@ aside h3{margin:0 0 4px;font-size:13px;letter-spacing:.25em;color:#D9AE4E}aside 
 .pitch{grid-column:1/-1;border:1px solid #6b5220;border-radius:18px;padding:18px;background:#120e06}
 .pitch h2{margin:0 0 6px;font-size:22px}.pitch p{margin:0 0 12px;color:#cfc8b8;line-height:1.5}
 .small{font-size:12px;color:#8d846f}a{color:#D9AE4E}
+
+/* Accessibility & touch pass (UI/UX Pro Max checklist), 2026-12-03 */
+:focus-visible{outline:2px solid #FFF3C4;outline-offset:3px}
+.lang button{min-height:44px;min-width:44px}
+header a{display:inline-flex;align-items:center;min-height:44px}
+.chips button{min-height:44px}
+.hf input,.hf select,form.ask input,.btn,.btn2{min-height:48px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 </style><script>/* PostHog web analytics: no cookies, no local storage, no session replay, inputs never recorded */
 !function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="init capture register register_once unregister opt_out_capturing has_opted_out_capturing opt_in_capturing reset identify setPersonProperties group getFeatureFlag isFeatureEnabled onFeatureFlags".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
 posthog.init('phc_tZKEFBQ9CUCRkiPMeD6o8LXqHX2rT9R6C66b9TCJ2TLz',{api_host:'https://us.i.posthog.com',persistence:'memory',person_profiles:'never',disable_session_recording:true,mask_all_text:false,capture_pageview:true,capture_pageleave:true,respect_dnt:true});
@@ -37,11 +45,11 @@ posthog.init('phc_tZKEFBQ9CUCRkiPMeD6o8LXqHX2rT9R6C66b9TCJ2TLz',{api_host:'https
 <h1 data-t="h1">Ask <span class="gold">NORTE</span>, our bilingual support agent.</h1>
 <p class="intro" data-t="intro">Ask in English or Spanish. Every answer shows where it came from, and every exchange is written to the log on the right. If NORTE doesn't know, it says so and hands you to a human.</p>
 <section class="chat"><div class="msgs" id="msgs"></div><div class="chips" id="chips"></div>
-<form class="ask" id="ask"><input id="q" autocomplete="off" maxlength="300"><button class="btn" data-t="send">Ask</button></form></section>
+<form class="ask" id="ask"><input id="q" aria-label="Your question" autocomplete="off" maxlength="300"><button class="btn" data-t="send">Ask</button></form></section>
 <aside><h3 data-t="logh">LEDGER LOG</h3><p data-t="logp">What the agent did, in order. Clients see this for every customer conversation.</p><div class="log" id="log"></div></aside>
 <section class="pitch"><h2 data-t="ph">Want NORTE for your business?</h2>
 <p data-t="pp">We train a bilingual support agent on your own FAQ, policies and prices. It answers customers day and night in English and Spanish, shows its sources, logs every conversation, and hands anything sensitive to you. Founding pilots: a flat monthly fee, 30-day trial, and your starting numbers written down on day one so you can see if it works.</p>
-<div class="hf" id="pf"><input id="pn" maxlength="120"><input id="pe" type="email" maxlength="200"><input id="pb" maxlength="200"><button class="btn" id="pgo" data-t="pgo">Apply for a pilot</button></div><p class="small" id="pmsg"></p><p class="small"><a href="/pilot/" data-t="fit">Not sure it is worth it? Take the 1-minute fit check →</a></p>
+<div class="hf" id="pf"><input id="pn" aria-label="Name" maxlength="120"><input id="pe" aria-label="Email" type="email" maxlength="200"><input id="pb" aria-label="Your business (type and city)" maxlength="200"><button class="btn" id="pgo" data-t="pgo">Apply for a pilot</button></div><p class="small" id="pmsg"></p><p class="small"><a href="/pilot/" data-t="fit">Not sure it is worth it? Take the 1-minute fit check →</a></p>
 <p class="small" data-t="disc">Demo: NORTE answers only from ORONORTE's published FAQ and pricing; this version matches your question to that text and does not use a large language model yet. No promises of income, ever. <a href="/privacy.html">Privacy</a></p></section>
 </main>
 <script>
@@ -76,7 +84,7 @@ function cap(ev,p){try{window.posthog&&posthog.capture(ev,p)}catch(_){}}
 function ask(q){q=q.trim();if(!q)return;add('u',q);const ql=detect(q);const r=match(q);
  if(r){add('b',r.e[ql],T[ql].src+': '+r.e.s);log(`<span class="ok">answered</span> [${ql}] → ${r.e.s}`);cap('support_question',{matched:true,topic:r.e.id,lang:ql})}
  else{add('b',T[ql].unk);log(`<span class="hand">no verified answer</span> [${ql}] → handoff to human`);cap('support_question',{matched:false,lang:ql})}}
-function apply(){const t=T[L];document.documentElement.lang=L;document.querySelectorAll('[data-t]').forEach(e=>{if(t[e.dataset.t]!=null)e.innerHTML=t[e.dataset.t]});$('#q').placeholder=t.ph_q;$('#pn').placeholder=t.pn;$('#pe').placeholder=t.pe;$('#pb').placeholder=t.pb;
+function apply(){const t=T[L];document.documentElement.lang=L;document.querySelectorAll('[data-t]').forEach(e=>{if(t[e.dataset.t]!=null)e.innerHTML=t[e.dataset.t]});$('#q').placeholder=t.ph_q;$('#pn').placeholder=t.pn;$('#pe').placeholder=t.pe;$('#pb').placeholder=t.pb;[['#q',t.ph_q],['#pn',t.pn],['#pe',t.pe],['#pb',t.pb]].forEach(([k,v])=>$(k).setAttribute('aria-label',v));
  const c=$('#chips');c.replaceChildren();t.chips.forEach(x=>{const b=document.createElement('button');b.type='button';b.textContent=x;b.onclick=()=>ask(x);c.append(b)});document.querySelectorAll('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.l===L))}
 document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>{L=b.dataset.l;apply()});
 $('#ask').onsubmit=e=>{e.preventDefault();ask($('#q').value);$('#q').value=''};

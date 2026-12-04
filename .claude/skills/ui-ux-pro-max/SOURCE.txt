@@ -1,0 +1,1 @@
+Source: github.com/nextlevelbuilder/ui-ux-pro-max-skill @ eceaaca (MIT). Vendored 2026-12-03. Scripts reviewed: local CSV search only, no network calls.

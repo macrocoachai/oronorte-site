@@ -26,6 +26,14 @@ ul.notes{margin:8px 0 0;padding-left:18px;color:#cfc8b8;line-height:1.55}
 .hf label{font-size:14px;color:#cfc8b8;display:flex;gap:8px;align-items:center}
 details{border-bottom:1px solid #2a2111;padding:12px 0}summary{cursor:pointer;font-weight:700}details p{color:#cfc8b8;line-height:1.55;margin:8px 0 0}
 .small{font-size:12px;color:#8d846f;line-height:1.5}a{color:#D9AE4E}.hide{display:none}.row{display:flex;gap:10px;flex-wrap:wrap}
+
+/* Accessibility & touch pass (UI/UX Pro Max checklist), 2026-12-03 */
+:focus-visible{outline:2px solid #FFF3C4;outline-offset:3px}
+.lang button{min-height:44px;min-width:44px}
+header a{display:inline-flex;align-items:center;min-height:44px}
+.chips button{min-height:44px}
+.hf input,.hf select,form.ask input,.btn,.btn2{min-height:48px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 </style>
 </style><script>/* PostHog web analytics: no cookies, no local storage, no session replay, inputs never recorded */
 !function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="init capture register register_once unregister opt_out_capturing has_opted_out_capturing opt_in_capturing reset identify setPersonProperties group getFeatureFlag isFeatureEnabled onFeatureFlags".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
@@ -43,9 +51,9 @@ posthog.init('phc_tZKEFBQ9CUCRkiPMeD6o8LXqHX2rT9R6C66b9TCJ2TLz',{api_host:'https
  <div class="card offer" id="offer"><h2 data-t="oh"></h2><div class="price" data-t="price"></div><ul class="notes" id="incl"></ul>
   <p class="terms" id="terms"></p>
   <div class="row" id="ctas"></div>
-  <div class="hf hide" id="form"><input id="fn" maxlength="120"><input id="fe" type="email" maxlength="200"><input id="fb" maxlength="200">
+  <div class="hf hide" id="form"><input id="fn" aria-label="Name" maxlength="120"><input id="fe" aria-label="Email" type="email" maxlength="200"><input id="fb" aria-label="Business" maxlength="200">
    <label><input type="checkbox" id="fc" checked> <span data-t="fcall"></span></label>
-   <select id="ft"></select>
+   <select id="ft" aria-label="Best time for a call"></select>
    <button class="btn" id="fgo" data-t="fgo"></button><p class="small" id="fmsg"></p><p class="small" data-t="fpriv"></p></div>
  </div>
  <div class="card" id="nofit"></div>
@@ -166,7 +174,7 @@ function render(){const t=T[L];
  else{const b=el('button','btn',t.reserve);b.type='button';b.onclick=()=>openForm(true);c.append(b)}
  if(CAL_LINK){const a=el('a','btn2',t.call);a.href=CAL_LINK;a.target='_blank';a.rel='noopener';a.onclick=()=>cap('call_request',{via:'calendar',fit});c.append(a)}
  else{const b=el('button','btn2',t.callOnly);b.type='button';b.onclick=()=>openForm(true);c.append(b)}
- $('#fn').placeholder=t.fn;$('#fe').placeholder=t.fe;$('#fb').placeholder=t.fb;
+ $('#fn').placeholder=t.fn;$('#fe').placeholder=t.fe;$('#fb').placeholder=t.fb;$('#fn').setAttribute('aria-label',t.fn);$('#fe').setAttribute('aria-label',t.fe);$('#fb').setAttribute('aria-label',t.fb);
  const s=$('#ft');s.replaceChildren();t.times.forEach(x=>{const o=el('option','',x);o.value=T.en.times[t.times.indexOf(x)];s.append(o)});
  const f=$('#faq');f.replaceChildren();t.faq.forEach(([q,a])=>{const d=el('details');d.append(el('summary','',q),el('p','',a));d.ontoggle=()=>{if(d.open)cap('pilot_faq_open',{q:T.en.faq[t.faq.findIndex(z=>z[0]===q)][0]})};f.append(d)})}
 function openForm(){$('#form').classList.remove('hide');$('#fn').focus()}
