@@ -1,0 +1,41 @@
+<canvas id="gl" aria-hidden="true"></canvas>
+<div class="v-grain" aria-hidden="true"></div>
+<div class="v-cur" aria-hidden="true"></div><div class="v-cur2" aria-hidden="true"></div>
+<div id="v-loader" aria-hidden="true"><div class="in">
+  <svg viewBox="-50 -50 100 100"><defs><linearGradient id="vlg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9A6E22"/><stop offset=".5" stop-color="#FFF3C4"/><stop offset="1" stop-color="#D9AE4E"/></linearGradient></defs>
+  <path id="v-lstar" d="M0 -48 L7 -7 L48 0 L7 7 L0 48 L-7 7 L-48 0 L-7 -7 Z"/></svg>
+  <div class="word"><span>O</span><span>R</span><span>O</span><span>N</span><span>O</span><span>R</span><span>T</span><span>E</span></div>
+  <div class="count">000</div></div></div>
+
+<div class="v-wrap">
+  <header class="v-hero" id="top">
+    <div class="eyebrow" data-th="v_eye">{{v_eye}}</div>
+    <h1><span class="ln ln1" data-th="v_h1a">{{v_h1a}}</span> <span class="ln ln2 v-metal" data-th="v_h1b">{{v_h1b}}</span></h1>
+    <p class="v-sub" data-th="v_sub">{{v_sub}}</p>
+    <div class="v-ctas"><a class="btn gold" href="/pilot/" data-th="v_c1">{{v_c1}}</a><a class="btn ghost" href="#tour" data-th="v_c3">{{v_c3}}</a><a class="btn ghost" href="/support/" data-th="v_c2">{{v_c2}}</a></div>
+    <div class="v-hint" aria-hidden="true"><i></i><span data-th="v_hint">{{v_hint}}</span></div>
+  </header>
+
+  <div class="v-story" id="story">
+    <div class="v-story-inner">
+      <div class="v-chapters">
+        <div class="v-ch c1"><span class="v-n">01</span><h2 data-th="v_s1h">{{v_s1h}}</h2><p data-th="v_s1p">{{v_s1p}}</p></div>
+        <div class="v-ch c2"><span class="v-n">02</span><h2 data-th="v_s2h">{{v_s2h}}</h2><p data-th="v_s2p">{{v_s2p}}</p></div>
+        <div class="v-ch c3"><span class="v-n">03</span><h2 data-th="v_s3h">{{v_s3h}}</h2><p data-th="v_s3p">{{v_s3p}}</p></div>
+      </div>
+      <figure class="v-phone" aria-labelledby="vpcap"><div class="v-top"><span class="v-dot"></span><b>NORTE</b><span class="v-on" data-th="v_online">{{v_online}}</span></div>
+        <div class="v-msgs">
+          <div class="v-m u b1"><span class="v-tm">2:47 AM</span><span data-th="v_m1">{{v_m1}}</span></div>
+          <div class="v-m b b2"><span data-th="v_m2">{{v_m2}}</span><small data-th="v_m2s">{{v_m2s}}</small></div>
+          <div class="v-m u b3"><span data-th="v_m3">{{v_m3}}</span></div>
+          <div class="v-m b h b4"><span data-th="v_m4">{{v_m4}}</span><small data-th="v_m4s">{{v_m4s}}</small></div>
+        </div>
+        <figcaption class="v-cap" id="vpcap" data-th="v_cap">{{v_cap}}</figcaption></figure>
+    </div>
+  </div>
+
+  <div class="v-marquee" aria-hidden="true">
+    <div class="v-row r1" data-th="v_r1">{{v_r1}}</div>
+    <div class="v-row r2" data-th="v_r2">{{v_r2}}</div>
+  </div>
+</div>

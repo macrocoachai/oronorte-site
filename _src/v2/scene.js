@@ -134,8 +134,8 @@ function frame() {
   const dt = Math.min(clock.getDelta(), 0.05), t = clock.elapsedTime;
   ptr.x += (ptr.tx - ptr.x) * Math.min(1, dt * 4); ptr.y += (ptr.ty - ptr.y) * Math.min(1, dt * 4);
   const narrow = camera.aspect < 0.9;
-  const s = state.scale * (narrow ? 0.4 : 0.6) * (0.6 + 0.4 * state.intro);
-  rig.position.set(narrow ? state.x * 0.25 : state.x, (narrow ? 1.5 : 0) + state.y + Math.sin(t * .8) * .06, state.z);
+  const s = state.scale * (narrow ? 0.34 : 0.6) * (0.6 + 0.4 * state.intro);
+  rig.position.set(narrow ? state.x * 0.25 : state.x, (narrow ? 1.25 : 0) + state.y + Math.sin(t * .8) * .06, state.z);
   rig.scale.setScalar(s);
   star.rotation.y = state.spin + (RM ? .35 : Math.sin(t * .45) * .38) + ptr.x * .7;
   star.rotation.x = state.tilt - .12 + ptr.y * .45;
@@ -153,6 +153,9 @@ function frame() {
   renderer.toneMappingExposure = state.exposure;
   composer.render();
 }
-function loop() { if (!running) return; frame(); if (!RM) requestAnimationFrame(loop); }
+let blank = false;
+function loop() { if (!running) return;
+  if (state.intro < 0.003 && !RM) { if (!blank) { renderer.clear(); blank = true; } requestAnimationFrame(loop); return; }
+  blank = false; frame(); if (!RM) requestAnimationFrame(loop); }
 if (RM) { state.intro = 1; frame(); } else loop();
 document.documentElement.classList.add('gl-ready');
