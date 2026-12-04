@@ -11,7 +11,8 @@ ORONORTE makes no promises of income or results. Each pilot records a business's
 
 ## Learn more
 
-- [Home (EN)](https://oronorte.com/), [Inicio (ES)](https://oronorte.com/es/), [Início (PT)](https://oronorte.com/pt/)
+- [Home (EN)](https://oronorte.com/), [Inicio (ES)](https://oronorte.com/es/), [Início (PT)](https://oronorte.com/pt/): NORTE overview
+- [Platform](https://oronorte.com/platform/): the full AI agent team (tour, agents, ledger, team plans, FAQ); also [ES](https://oronorte.com/es/platform/) and [PT](https://oronorte.com/pt/platform/)
 - [Free AI-readiness check](https://oronorte.com/start/): 6 yes/no questions with practical tips.
 - [How the agent team is organized](https://oronorte.com/org-chart/)
 - [Privacy](https://oronorte.com/privacy.html) · [Terms](https://oronorte.com/terms.html)
