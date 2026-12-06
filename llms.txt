@@ -11,6 +11,8 @@ ORONORTE makes no promises of income or results. Each pilot records a business's
 
 ## Learn more
 
+- [Bilingual customer service statistics](https://oronorte.com/stats/bilingual-customer-service/) ([ES](https://oronorte.com/es/stats/atencion-bilingue/)): sourced figures on Spanish speakers in the U.S., language preferences in buying, response-speed expectations and Hispanic-owned business; every number links to its original publisher.
+
 - [Home (EN)](https://oronorte.com/), [Inicio (ES)](https://oronorte.com/es/), [Início (PT)](https://oronorte.com/pt/): NORTE overview plus the full platform: the 3D engine, a six-chapter tour, the command-center demo, the seven agents, team plans, FAQ and founding waitlist
 - [Free AI-readiness check](https://oronorte.com/start/): 6 yes/no questions with practical tips.
 - [How the agent team is organized](https://oronorte.com/org-chart/)

@@ -11,6 +11,7 @@ One homepage per language: `/` (EN), `/es/`, `/pt/`. Each is generated; don't ed
 | "Platform" button + "Explore the full platform" shortcuts | `_src/classic/*.html` (nav) and `_src/v2/home_top.html` + `strings.json` (v_p*) | build |
 | Everything below the opening (NORTE section, outcomes, 3D engine, tour, command center, agents, finder, pricing, FAQ, waitlist, footer) | `_src/classic/en.html` (+ `es.html`, `pt.html`; their text lives in the `T = {en,es,pt}` object inside each) | build |
 | Founder video (next to the letter) | `media/web/founder-{en,es}.mp4` + `.jpg` posters; markup in `_src/classic/*.html` (`.fvid`) | build |
+| Statistics page (EN / ES) | `STATS` in `_tools/build_stats.py` (every number keeps its source link) | `python3 _tools/build_stats.py` |
 | SEO titles / descriptions for the homepages | `META` in `_tools/build_home.py` | build |
 | Share images | `og-en.jpg`, `og-es.jpg`, `og-pt.jpg` (1200x630) | none |
 

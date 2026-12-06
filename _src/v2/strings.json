@@ -40,7 +40,8 @@
   "v_p6": "FAQ",
   "v_p6d": "Straight answers",
   "v_fv1": "Hear it from Diego",
-  "v_fv2": "Under 20 seconds · tap for sound · English and Spanish captions"
+  "v_fv2": "Under 20 seconds · tap for sound · English and Spanish captions",
+  "v_stats": "Bilingual customer service statistics"
  },
  "es": {
   "v_eye": "NORTE · soporte con IA bilingüe",
@@ -83,7 +84,8 @@
   "v_p6": "Preguntas",
   "v_p6d": "Respuestas directas",
   "v_fv1": "Escúchalo de Diego",
-  "v_fv2": "Menos de 20 segundos · toca para escuchar · subtítulos en español e inglés"
+  "v_fv2": "Menos de 20 segundos · toca para escuchar · subtítulos en español e inglés",
+  "v_stats": "Estadísticas de atención bilingüe"
  },
  "pt": {
   "v_eye": "NORTE · suporte bilíngue com IA",
@@ -126,6 +128,7 @@
   "v_p6": "Perguntas",
   "v_p6d": "Respostas diretas",
   "v_fv1": "Ouça do Diego",
-  "v_fv2": "Menos de 20 segundos · toque para ouvir · legendas em inglês e espanhol"
+  "v_fv2": "Menos de 20 segundos · toque para ouvir · legendas em inglês e espanhol",
+  "v_stats": "Estatísticas de atendimento bilíngue (EN)"
  }
 }
