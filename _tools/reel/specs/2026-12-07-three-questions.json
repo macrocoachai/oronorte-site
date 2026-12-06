@@ -1,0 +1,6 @@
+{"scenes": [{"hook": true, "kicker": "Before you hire one", "title": "Ask any\nAI agent\n3 questions.", "body": "", "seconds": 2.6},
+{"kicker": "1 · Goal", "title": "What job,\nexactly?", "body": "One job, written down.", "seconds": 2.2},
+{"kicker": "2 · Limits", "title": "What can't\nit do?", "body": "No keys. No money moves.", "seconds": 2.3},
+{"kicker": "3 · Log", "title": "Where's the\nrecord?", "body": "Every action, checkable.", "seconds": 2.2},
+{"kicker": "No clear answer?", "title": "Don't\nhire it.", "body": "", "gold": true, "seconds": 2.1}],
+"end": {"title": "oronorte.com", "body": "Free 60-second AI-readiness check at oronorte.com/start"}}

@@ -1,0 +1,6 @@
+{"scenes": [{"hook": true, "kicker": "En 10 segundos", "title": "¿Qué es un\nagente de IA?", "body": "", "seconds": 2.5},
+{"kicker": "1", "title": "Un objetivo.", "body": "Un trabajo claro.", "seconds": 2.0},
+{"kicker": "2", "title": "Herramientas.", "body": "Nunca tus contraseñas.", "seconds": 2.1},
+{"kicker": "3", "title": "Un registro\nde todo.", "body": "Lo puedes revisar.", "seconds": 2.1},
+{"kicker": "Y lo más importante", "title": "Tú apruebas\nlo que importa.", "body": "", "gold": true, "seconds": 2.4}],
+"end": {"title": "oronorte.com", "body": "Test gratis de 60 segundos en oronorte.com/start"}}
