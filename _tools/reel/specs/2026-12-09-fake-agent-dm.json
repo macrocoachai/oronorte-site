@@ -1,0 +1,5 @@
+{"scenes": [{"hook": true, "kicker": "Small business owners", "title": "An \"AI agent\"\nwants your\npassword?", "body": "That's not an agent. It's a scam.", "seconds": 2.6},
+{"kicker": "The message", "title": "\"I'm your new\nAI assistant.\"", "body": "\"Send your login so I can set you up.\"", "seconds": 2.5},
+{"kicker": "The truth", "title": "Real agents\nnever need\nyour password.", "body": "They work through access you grant and can revoke.", "seconds": 2.7},
+{"kicker": "The fix", "title": "Never share\nlogins in a DM.", "body": "Check the sender. Ask someone you trust.", "gold": true, "seconds": 2.6}],
+"end": {"title": "oronorte.com", "body": "Founding price for the first 100 paying members, locked while you stay subscribed."}}
