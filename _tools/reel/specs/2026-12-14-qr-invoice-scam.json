@@ -1,0 +1,5 @@
+{"scenes": [{"hook": true, "kicker": "Small business owners", "title": "An invoice\nwith a QR code\nto pay?", "body": "Stop before you scan.", "seconds": 2.6},
+{"kicker": "The trick", "title": "Same logo.\nSame amount.\nNew QR code.", "body": "It sends your payment somewhere else.", "seconds": 2.6},
+{"kicker": "Why now", "title": "AI makes fakes\nlook perfect.", "body": "Looks are no longer proof.", "seconds": 2.4},
+{"kicker": "The fix", "title": "Call the supplier\non a number\nyou already have.", "body": "Then pay the usual way.", "gold": true, "seconds": 2.8}],
+"end": {"title": "oronorte.com", "body": "Free 60-second AI-readiness check at oronorte.com/start"}}
