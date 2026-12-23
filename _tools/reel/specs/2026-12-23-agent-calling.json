@@ -1,0 +1,5 @@
+{"scenes": [{"hook": true, "kicker": "Incoming call", "title": "Your AI agent\nis calling.", "body": "Answer or decline?", "seconds": 2.5},
+{"kicker": "The agent", "title": "\"An invoice\nis overdue.\"", "body": "\"I drafted a polite reminder.\"", "seconds": 2.6},
+{"kicker": "The agent", "title": "\"Send it?\"", "body": "It asks. It doesn't guess.", "seconds": 2.4},
+{"kicker": "The rule", "title": "Agents draft.\nYou approve.", "body": "That's an AI agent done right.", "gold": true, "seconds": 2.6}],
+"end": {"title": "oronorte.com", "body": "Free 60-second AI-readiness check at oronorte.com/start"}}

@@ -1,0 +1,5 @@
+{"scenes": [{"hook": true, "kicker": "Small business", "title": "Your first\nAI agent.\n3 rules.", "body": "Start here, not with ten tools.", "seconds": 2.5},
+{"kicker": "Rule 1", "title": "One job.\nNot ten.", "body": "Follow-ups. Or bookings. Pick one.", "seconds": 2.5},
+{"kicker": "Rule 2", "title": "It drafts.\nYou approve.", "body": "Nothing leaves without a yes.", "seconds": 2.5},
+{"kicker": "Rule 3", "title": "Log every\naction.", "body": "If you can't check it, don't run it.", "gold": true, "seconds": 2.6}],
+"end": {"title": "oronorte.com", "body": "Founding price for the first 100 paying members, locked while you stay subscribed."}}
