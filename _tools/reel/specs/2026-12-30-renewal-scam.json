@@ -1,0 +1,5 @@
+{"scenes": [{"hook": true, "kicker": "Scam alert", "title": "This email\nlooks real.", "body": "\u201cYour domain expires today. Renew here.\u201d", "seconds": 2.5},
+{"kicker": "What changed", "title": "AI writes it\nperfectly now.", "body": "Your logo. Your name. No typos.", "seconds": 2.4},
+{"kicker": "The tell", "title": "Urgency +\na pay link.", "body": "Real renewals don't panic you.", "seconds": 2.3},
+{"kicker": "The 10-second check", "title": "Log in\nyourself.", "body": "Type the address. Never use the link.", "gold": true, "seconds": 2.6}],
+"end": {"title": "oronorte.com", "body": "Free 60-second AI-readiness check at oronorte.com/start"}}
