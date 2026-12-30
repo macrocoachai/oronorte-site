@@ -12,6 +12,7 @@ One homepage per language: `/` (EN), `/es/`, `/pt/`. Each is generated; don't ed
 | Everything below the opening (NORTE section, outcomes, 3D engine, tour, command center, agents, finder, pricing, FAQ, waitlist, footer) | `_src/classic/en.html` (+ `es.html`, `pt.html`; their text lives in the `T = {en,es,pt}` object inside each) | build |
 | Founder video (next to the letter) | `media/web/founder-{en,es}.mp4` + `.jpg` posters; markup in `_src/classic/*.html` (`.fvid`) | build |
 | Statistics page (EN / ES) | `STATS` in `_tools/build_stats.py` (every number keeps its source link) | `python3 _tools/build_stats.py` |
+| Service pages: NORTE (EN/ES), NORTE by business type (restaurants, salons, auto repair, home services) and AI agent team plans | `IND`, `FACTS`, `PLANS` in `_tools/build_services.py` (facts must match the homepage offer) | `python3 _tools/build_services.py`, then add new pages to `sitemap.xml` and `llms.txt` |
 | SEO titles / descriptions for the homepages | `META` in `_tools/build_home.py` | build |
 | Share images | `og-en.jpg`, `og-es.jpg`, `og-pt.jpg` (1200x630) | none |
 

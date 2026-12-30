@@ -9,6 +9,12 @@ ORONORTE makes no promises of income or results. Each pilot records a business's
 - [NORTE bilingual support agent, founding pilot](https://oronorte.com/pilot/): an AI support agent trained only on a business's own FAQ, prices, hours and policies. It answers customers in English and Spanish, shows the source of each answer, logs every conversation, and hands refunds, complaints and sensitive questions to a person. $197 USD per month, month to month, no setup fee for founding pilots, full refund in the first 30 days. The page includes a 1-minute fit check that tells low-volume businesses (fewer than 20 customer questions a week) that it is probably not worth it for them yet.
 - [Try NORTE live](https://oronorte.com/support/): a public demo that answers questions about ORONORTE from its published FAQ.
 
+## One page per service
+
+- [Bilingual AI support agent for small businesses](https://oronorte.com/bilingual-ai-support-agent/) ([ES](https://oronorte.com/es/agente-de-soporte-bilingue/)): quick facts on NORTE: $197 USD per month founding pilot, setup from one 30-minute call, no setup fee, month to month, full refund in the first 30 days.
+- NORTE by type of business: [restaurants](https://oronorte.com/bilingual-ai-support-agent/restaurants/), [salons and barbershops](https://oronorte.com/bilingual-ai-support-agent/salons/), [auto repair shops](https://oronorte.com/bilingual-ai-support-agent/auto-repair/), [home services](https://oronorte.com/bilingual-ai-support-agent/home-services/) (Spanish: [restaurantes](https://oronorte.com/es/agente-de-soporte-bilingue/restaurantes/), [salones de belleza](https://oronorte.com/es/agente-de-soporte-bilingue/salones-de-belleza/), [talleres mecánicos](https://oronorte.com/es/agente-de-soporte-bilingue/talleres-mecanicos/), [servicios para el hogar](https://oronorte.com/es/agente-de-soporte-bilingue/servicios-para-el-hogar/)).
+- [AI agent team plans and founding prices](https://oronorte.com/ai-agent-team/) ([ES](https://oronorte.com/es/equipo-de-agentes-ia/)): Launch, Syndicate, Empire and Performance plans; early access, founding price for the first 100 paying members, locked while they stay subscribed.
+
 ## Learn more
 
 - [Bilingual customer service statistics](https://oronorte.com/stats/bilingual-customer-service/) ([ES](https://oronorte.com/es/stats/atencion-bilingue/)): sourced figures on Spanish speakers in the U.S., language preferences in buying, response-speed expectations and Hispanic-owned business; every number links to its original publisher.
