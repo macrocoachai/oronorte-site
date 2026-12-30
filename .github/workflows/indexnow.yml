@@ -1,0 +1,30 @@
+name: Tell search engines about new pages (IndexNow)
+# Bing, Yandex, Seznam and Naver read IndexNow; ChatGPT search draws on Bing.
+# Runs after each change to the sitemap, once GitHub Pages has published it.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['sitemap.xml', '.github/workflows/indexnow.yml']
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: wait for Pages to publish
+        run: sleep 180
+      - name: submit every sitemap URL
+        run: |
+          python3 - <<'PY'
+          import json, re, urllib.request
+          key = "604cbea94f4afc410a3d68db5b2ed2a4"
+          urls = re.findall(r"<loc>([^<]+)</loc>", open("sitemap.xml").read())
+          body = json.dumps({"host": "oronorte.com", "key": key,
+                             "keyLocation": f"https://oronorte.com/{key}.txt", "urlList": urls}).encode()
+          req = urllib.request.Request("https://api.indexnow.org/indexnow", data=body,
+                                       headers={"Content-Type": "application/json; charset=utf-8"})
+          try:
+              r = urllib.request.urlopen(req, timeout=30); print("IndexNow", r.status, len(urls), "URLs")
+          except urllib.error.HTTPError as e:
+              print("IndexNow", e.code, e.read()[:300]); raise SystemExit(1 if e.code not in (200, 202) else 0)
+          PY

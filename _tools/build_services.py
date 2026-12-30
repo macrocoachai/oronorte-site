@@ -83,13 +83,13 @@ UI = {
    other='Leer en español', eye='NORTE · Bilingual AI support agent', facts_h='Quick facts', how_h='How it works', q_h='Questions it can answer', q_note='Examples. NORTE answers only from the information you give it, in the language the customer writes in.',
    hand_h='What it hands to you', fit_h='Is it worth it?', fit='If your business gets fewer than about 20 customer questions a week, NORTE is probably not worth it yet. The 1-minute check tells you honestly.',
    ind_h='Built for', ind_more='Other businesses', faq_h='Questions', cta_h='See if NORTE fits your business', cta1='Is it worth it for me? 1-minute check', cta2='Try NORTE live',
-   more_h='More from ORONORTE', l_stats='Bilingual customer service statistics', l_team='AI agent team plans', l_start='Free AI-readiness check', l_hub='NORTE overview',
+   more_h='More from ORONORTE', l_stats='Bilingual customer service statistics', l_team='AI agent team plans', l_start='Free AI-readiness check', l_hub='NORTE overview', web='/websites/', l_web='Websites for small business',
    foot='No promises. Measured results.', priv='Privacy'),
  'es': dict(lang='es', home='/es/', hub='/es/agente-de-soporte-bilingue/', team='/es/equipo-de-agentes-ia/', pilot='/pilot/?lang=es', demo='/support/', stats='/es/stats/atencion-bilingue/',
    other='Read in English', eye='NORTE · Agente de soporte con IA bilingüe', facts_h='Datos clave', how_h='Cómo funciona', q_h='Preguntas que puede responder', q_note='Ejemplos. NORTE responde solo con la información que tú le das, en el idioma en que escribe el cliente.',
    hand_h='Lo que te pasa a ti', fit_h='¿Me conviene?', fit='Si tu negocio recibe menos de unas 20 preguntas de clientes por semana, probablemente NORTE todavía no te conviene. La evaluación de 1 minuto te lo dice con honestidad.',
    ind_h='Hecho para', ind_more='Otros negocios', faq_h='Preguntas frecuentes', cta_h='Descubre si NORTE le conviene a tu negocio', cta1='¿Me conviene? Evaluación de 1 minuto', cta2='Prueba NORTE en vivo',
-   more_h='Más de ORONORTE', l_stats='Estadísticas de atención bilingüe', l_team='Planes del equipo de agentes de IA', l_start='Test gratis de preparación para IA', l_hub='Resumen de NORTE',
+   more_h='Más de ORONORTE', l_stats='Estadísticas de atención bilingüe', l_team='Planes del equipo de agentes de IA', l_start='Test gratis de preparación para IA', l_hub='Resumen de NORTE', web='/es/sitios-web/', l_web='Sitios web para negocios',
    foot='Sin promesas. Resultados medibles.', priv='Privacidad'),
 }
 
@@ -112,7 +112,7 @@ def faqs(L, name=None):
      ('¿Le conviene a un negocio pequeño?', 'Si recibes menos de unas 20 preguntas de clientes por semana, probablemente todavía no. La evaluación gratis de 1 minuto en oronorte.com/pilot te lo dice con honestidad.')]
 
 
-def page(L, path, alt, title, desc, h1, lead, body, faq, crumbs, extra_ld=None):
+def page(L, path, alt, title, desc, h1, lead, body, faq, crumbs, extra_ld=None, eye=None, cta=None):
     u = UI[L]
     ld = [{"@type": "Organization", "@id": BASE + "/#org", "name": "ORONORTE", "url": BASE + "/", "email": "hello@oronorte.com"},
           {"@type": "WebPage", "url": BASE + path, "name": title, "description": desc, "inLanguage": L, "isPartOf": {"@id": BASE + "/#website"}},
@@ -121,7 +121,7 @@ def page(L, path, alt, title, desc, h1, lead, body, faq, crumbs, extra_ld=None):
         ld.append({"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq]})
     ld += extra_ld or []
     faq_html = (f'<h2>{u["faq_h"]}</h2>' + ''.join(f'<div class="qa"><h3>{html.escape(q)}</h3><p>{html.escape(a)}</p></div>' for q, a in faq)) if faq else ''
-    more = f'''<h2>{u["more_h"]}</h2><div class="links"><a href="{u['hub']}">{u['l_hub']}</a><a href="{u['team']}">{u['l_team']}</a><a href="/start/">{u['l_start']}</a><a href="{u['stats']}">{u['l_stats']}</a></div>'''
+    more = f'''<h2>{u["more_h"]}</h2><div class="links"><a href="{u['hub']}">{u['l_hub']}</a><a href="{u['team']}">{u['l_team']}</a><a href="{u['web']}">{u['l_web']}</a><a href="/start/">{u['l_start']}</a><a href="{u['stats']}">{u['l_stats']}</a></div>'''
     other_lang = 'es' if L == 'en' else 'en'
     return f'''<!DOCTYPE html><html lang="{L}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{html.escape(title)}</title><meta name="description" content="{html.escape(desc)}"><link rel="canonical" href="{BASE}{path}">
@@ -131,10 +131,10 @@ def page(L, path, alt, title, desc, h1, lead, body, faq, crumbs, extra_ld=None):
 <script type="application/ld+json">{json.dumps({"@context": "https://schema.org", "@graph": ld}, ensure_ascii=False)}</script>
 <style>{CSS}</style></head><body>
 <header class="top"><a class="brand" href="{u['home']}">{STAR}ORONORTE</a><span class="sp"></span><a class="pill" href="{alt}" hreflang="{other_lang}">{u['other']}</a></header>
-<main><div class="eye">{u['eye'] if 'team' not in path and 'equipo' not in path else 'ORONORTE'}</div><h1>{html.escape(h1)}</h1><p class="lead">{html.escape(lead)}</p>
+<main><div class="eye">{eye or (u['eye'] if 'team' not in path and 'equipo' not in path else 'ORONORTE')}</div><h1>{html.escape(h1)}</h1><p class="lead">{html.escape(lead)}</p>
 {body}
 {faq_html}
-<section class="cta"><h2>{u['cta_h']}</h2><a class="btn gold" href="{u['pilot']}">{u['cta1']}</a><a class="btn ghost" href="{u['demo']}">{u['cta2']}</a></section>
+{cta or ('<section class="cta"><h2>' + u['cta_h'] + '</h2><a class="btn gold" href="' + u['pilot'] + '">' + u['cta1'] + '</a><a class="btn ghost" href="' + u['demo'] + '">' + u['cta2'] + '</a></section>')}
 {more}
 </main><footer>© ORONORTE · {u['foot']} · <a href="{u['home']}">oronorte.com</a> · <a href="/privacy.html">{u['priv']}</a> · <a href="mailto:hello@oronorte.com">hello@oronorte.com</a></footer>
 </body></html>'''
@@ -236,5 +236,59 @@ for L in ('en', 'es'):
     ld = [{"@type": "Service", "name": t['h1'], "serviceType": "AI agent team for small business", "provider": {"@id": BASE + "/#org"}, "url": BASE + u['team'], "offers": offers}]
     crumbs = [('ORONORTE', u['home']), (t['h1'], u['team'])]
     write(u['team'], page(L, u['team'], UI[o]['team'], t['title'], t['desc'], t['h1'], t['lead'], body, None, crumbs, ld))
+
+
+# ---------- Websites (prices and contents from the web studio price list, references/price-list.md) ----------
+WPACKS = [
+ ('Launch', 'Inicial', 2500, {'en': ['Complete site in English and Spanish', 'Guided request form that reaches your inbox', 'SEO foundations on every page'],
+                             'es': ['Sitio completo en español e inglés', 'Solicitud guiada que llega a tu correo', 'Bases de SEO en cada página']}),
+ ('Global', 'Global', 4000, {'en': ['Everything in Launch', 'Four more languages', 'Walk-through and presentation'],
+                            'es': ['Todo lo de Inicial', 'Cuatro idiomas más', 'Recorrido y presentación']}),
+ ('Partner', 'Socio', 6500, {'en': ['Everything in Global', '12 months of improvements and reports'],
+                            'es': ['Todo lo de Global', '12 meses de mejoras y reportes']}),
+]
+WEXTRA = {'en': [('Sister site, with any plan', '$1,500'), ('Sister site on its own', '$2,500'), ('Extra language, up to 12 pages', '$350'), ('Care plan, monthly after the first year', '$150/mo')],
+          'es': [('Sitio hermano, con cualquier plan', '$1,500 USD'), ('Sitio hermano por separado', '$2,500 USD'), ('Idioma extra, hasta 12 páginas', '$350 USD'), ('Plan de cuidado, mensual después del primer año', '$150 USD/mes')]}
+WT = {
+ 'en': dict(path='/websites/', title='Bilingual Websites for Small Business, from $2,500 | ORONORTE',
+   desc='Premium websites in English and Spanish for small businesses, built to be found on Google and by AI assistants like ChatGPT. Launch $2,500, Global $4,000, Partner $6,500. Half on approval, half on launch.',
+   eye='ORONORTE · Websites', h1='Bilingual websites for small businesses', lead='A premium website in English and Spanish, with a guided request form that sends new clients to your inbox, built so Google and AI assistants like ChatGPT can find, read and quote it.',
+   facts=[('Price', 'From $2,500, before tax'), ('Languages', 'English and Spanish, more on request'), ('Payment', 'Half on approval, half on launch'), ('Preview', 'You see and approve the site before it goes live'), ('Built to be found', 'Text in the HTML, one page per service, sitemap and structured data'), ('After launch', 'Optional care plan, $150/mo after the first year')],
+   plans_h='Plans', extras_h='Add-ons', terms='Prices in US dollars, before tax. Online stores, payment systems and custom software are quoted separately.',
+   ai_h='Built for Google and for ChatGPT', ai=['All your text in the page itself, so search engines and AI assistants can read it without running scripts.', 'One page per service, with price, hours and turnaround, so assistants have facts to quote.', 'A sitemap, structured data and an llms.txt file, submitted after launch.', 'A checklist for the sites assistants cite: directories, best-of lists and detailed reviews.'],
+   ai_note='We never promise a ranking. We report clicks, searches and requests every month on the Partner plan.',
+   cta_h='Want a quote for your business?', cta_b='Email hello@oronorte.com', subj='Website quote',
+   faq=[('How much does a website from ORONORTE cost?', 'Launch is $2,500, Global is $4,000 and Partner is $6,500 for the first year, in US dollars before tax. Half is paid on approval and half on launch.'),
+        ('Is the website in English and Spanish?', 'Yes. Every plan includes English and Spanish. Global adds four more languages, and extra languages are $350 each for up to 12 pages.'),
+        ('Will ChatGPT and Google be able to find my website?', 'Every site is built with its text in the HTML, one page per service, a sitemap and structured data, so search engines and AI assistants can read it. No one can promise a ranking.'),
+        ('What is not included?', 'Online stores, payment systems and custom software are quoted separately.')]),
+ 'es': dict(path='/es/sitios-web/', title='Sitios web bilingües para negocios, desde $2,500 USD | ORONORTE',
+   desc='Sitios web premium en español e inglés para pequeños negocios, hechos para aparecer en Google y en asistentes de IA como ChatGPT. Inicial $2,500, Global $4,000, Socio $6,500 USD. Mitad al aprobar, mitad al publicar.',
+   eye='ORONORTE · Sitios web', h1='Sitios web bilingües para pequeños negocios', lead='Un sitio web premium en español e inglés, con una solicitud guiada que manda nuevos clientes a tu correo, hecho para que Google y asistentes de IA como ChatGPT lo encuentren, lo lean y lo citen.',
+   facts=[('Precio', 'Desde $2,500 USD, antes de impuestos'), ('Idiomas', 'Español e inglés, más si los necesitas'), ('Pago', 'Mitad al aprobar, mitad al publicar'), ('Vista previa', 'Ves y apruebas el sitio antes de publicarlo'), ('Hecho para aparecer', 'Texto en el HTML, una página por servicio, mapa del sitio y datos estructurados'), ('Después de publicar', 'Plan de cuidado opcional, $150 USD/mes después del primer año')],
+   plans_h='Planes', extras_h='Extras', terms='Precios en dólares estadounidenses, antes de impuestos. Tiendas en línea, sistemas de pago y software a la medida se cotizan aparte.',
+   ai_h='Hecho para Google y para ChatGPT', ai=['Todo tu texto dentro de la página, para que buscadores y asistentes de IA lo lean sin ejecutar código.', 'Una página por servicio, con precio, horario y tiempo de entrega, para que los asistentes tengan datos que citar.', 'Mapa del sitio, datos estructurados y archivo llms.txt, enviados después de publicar.', 'Una lista para los sitios que citan los asistentes: directorios, listas de recomendados y reseñas detalladas.'],
+   ai_note='Nunca prometemos una posición. En el plan Socio reportamos cada mes clics, búsquedas y solicitudes.',
+   cta_h='¿Quieres una cotización para tu negocio?', cta_b='Escribe a hello@oronorte.com', subj='Cotización de sitio web',
+   faq=[('¿Cuánto cuesta un sitio web de ORONORTE?', 'Inicial cuesta $2,500, Global $4,000 y Socio $6,500 el primer año, en dólares antes de impuestos. La mitad se paga al aprobar y la otra mitad al publicar.'),
+        ('¿El sitio está en español e inglés?', 'Sí. Todos los planes incluyen español e inglés. Global agrega cuatro idiomas más, y cada idioma extra cuesta $350 USD hasta 12 páginas.'),
+        ('¿ChatGPT y Google podrán encontrar mi sitio?', 'Cada sitio lleva su texto en el HTML, una página por servicio, mapa del sitio y datos estructurados, para que buscadores y asistentes de IA lo puedan leer. Nadie puede prometer una posición.'),
+        ('¿Qué no está incluido?', 'Tiendas en línea, sistemas de pago y software a la medida se cotizan aparte.')]),
+}
+from urllib.parse import quote
+for L in ('en', 'es'):
+    u = UI[L]; t = WT[L]; o = 'es' if L == 'en' else 'en'
+    fx = '<dl class="facts">' + ''.join(f'<div><dt>{k}</dt><dd>{v}</dd></div>' for k, v in t['facts']) + '</dl>'
+    plans = '<div class="cols">' + ''.join(
+        f'<div class="plan"><h3>{(ne if L == "en" else ns).upper()}</h3><div class="p">${pr:,} <small>{"USD" if L == "es" else ""}</small></div><ul>' + ''.join(f'<li>{html.escape(x)}</li>' for x in feats[L]) + '</ul></div>'
+        for ne, ns, pr, feats in WPACKS) + '</div>'
+    extras = '<div class="box"><ul>' + ''.join(f'<li>{k}: <b>{v}</b></li>' for k, v in WEXTRA[L]) + f'</ul><p class="note">{t["terms"]}</p></div>'
+    ai = '<div class="box"><ul>' + ''.join(f'<li>{x}</li>' for x in t['ai']) + f'</ul><p class="note">{t["ai_note"]}</p></div>'
+    body = fx + f'<h2>{t["plans_h"]}</h2>' + plans + f'<h2>{t["extras_h"]}</h2>' + extras + f'<h2>{t["ai_h"]}</h2>' + ai
+    cta = f'<section class="cta"><h2>{t["cta_h"]}</h2><a class="btn gold" href="mailto:hello@oronorte.com?subject={quote(t["subj"])}">{t["cta_b"]}</a></section>'
+    offers = [{"@type": "Offer", "name": ne if L == 'en' else ns, "price": str(pr), "priceCurrency": "USD", "url": BASE + t['path']} for ne, ns, pr, f in WPACKS]
+    ld = [{"@type": "Service", "name": t['h1'], "serviceType": "Website design and development", "provider": {"@id": BASE + "/#org"}, "url": BASE + t['path'], "availableLanguage": ["en", "es"], "areaServed": ["US", "Latin America"], "offers": offers}]
+    crumbs = [('ORONORTE', u['home']), (t['h1'], t['path'])]
+    write(t['path'], page(L, t['path'], WT[o]['path'], t['title'], t['desc'], t['h1'], t['lead'], body, t['faq'], crumbs, ld, eye=t['eye'], cta=cta))
 
 print('\n'.join(BUILT))
